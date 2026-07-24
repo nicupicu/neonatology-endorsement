@@ -1,0 +1,4081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Neonatology Endorsement · Voice</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #0e1a1b;
+      color: #d6e6e7;
+      padding: 12px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      max-width: 780px;
+      width: 100%;
+      background: #172b2d;
+      border-radius: 28px;
+      padding: 20px 18px 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+      border: 1px solid #2c4b4d;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #b3e5e0;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    h1 small {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #7ca3a3;
+      margin-left: auto;
+    }
+    .search-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px 0;
+    }
+    .search-section input {
+      flex: 2 1 160px;
+      padding: 10px 14px;
+      border-radius: 40px;
+      border: 1px solid #2b4e50;
+      background: #1d3436;
+      color: #e2f0f0;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+    }
+    .search-section input:focus {
+      border-color: #47b5b0;
+      box-shadow: 0 0 0 2px #1e5a5a;
+    }
+    .search-section button {
+      background: #1f4245;
+      border: none;
+      border-radius: 40px;
+      padding: 0 18px;
+      color: #cde7e5;
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid #2d5a5a;
+      white-space: nowrap;
+    }
+    .search-section button:hover {
+      background: #2b5a5a;
+      border-color: #47b5b0;
+    }
+    .result-panel {
+      background: #133032;
+      border-radius: 18px;
+      padding: 10px 12px;
+      margin: 8px 0 10px 0;
+      max-height: 170px;
+      overflow-y: auto;
+      border: 1px solid #234547;
+    }
+    .result-panel .result-item {
+      padding: 6px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.1s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1f3d3d;
+    }
+    .result-panel .result-item:hover {
+      background: #1e4648;
+    }
+    .result-panel .result-item .badge {
+      background: #1d4a4a;
+      padding: 2px 10px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      color: #a7cfcf;
+    }
+    .patient-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      background: #123032;
+      padding: 12px 14px;
+      border-radius: 20px;
+      margin: 6px 0 12px 0;
+      border-left: 4px solid #3b928b;
+    }
+    .patient-header .name {
+      font-weight: 600;
+      font-size: 1.15rem;
+    }
+    .patient-header .mrn {
+      color: #95bcbc;
+      font-size: 0.9rem;
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin: 10px 0 4px 0;
+    }
+    .tabs button {
+      background: #193a3b;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 40px;
+      color: #b0d3d1;
+      font-weight: 500;
+      font-size: 0.85rem;
+      flex: 1 0 auto;
+      cursor: pointer;
+      border: 1px solid #1f4a4a;
+      transition: 0.2s;
+    }
+    .tabs button.active {
+      background: #2b6868;
+      color: #f0fcfc;
+      border-color: #49b8b0;
+      box-shadow: 0 0 6px #0f4a4a;
+    }
+    .tab-content {
+      background: #0d282a;
+      border-radius: 18px;
+      padding: 12px 14px;
+      min-height: 180px;
+      margin: 6px 0 10px 0;
+      border: 1px solid #214a4a;
+      position: relative;
+    }
+    .tab-content textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #dceeec;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      resize: vertical;
+      min-height: 130px;
+      outline: none;
+      font-family: inherit;
+      padding: 4px 0;
+    }
+    .tab-content textarea::placeholder {
+      color: #5a8181;
+      font-style: italic;
+    }
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0 12px 0;
+      background: #103234;
+      padding: 8px 14px;
+      border-radius: 50px;
+      border: 1px solid #255557;
+    }
+    .voice-bar button {
+      background: #1f5a5a;
+      border: none;
+      border-radius: 40px;
+      padding: 8px 22px;
+      color: white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid #328f8a;
+    }
+    .voice-bar button:active {
+      transform: scale(0.95);
+    }
+    .voice-bar button.listening {
+      background: #b54a3a;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 #b54a3a80; }
+      70% { box-shadow: 0 0 0 10px #b54a3a00; }
+      100% { box-shadow: 0 0 0 0 #b54a3a00; }
+    }
+    .voice-bar .interim {
+      flex: 1;
+      color: #9fc7c7;
+      font-size: 0.9rem;
+      min-width: 100px;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      margin: 8px 0 4px 0;
+    }
+    .action-row button {
+      background: #1f4a4a;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      color: #d1ece9;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: 1px solid #2c6868;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .action-row button.primary {
+      background: #2b7878;
+      border-color: #47b5b0;
+    }
+    .action-row button:hover {
+      background: #2f6868;
+    }
+    .library-section {
+      margin-top: 18px;
+      border-top: 1px solid #234a4a;
+      padding-top: 14px;
+    }
+    .library-section .lib-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .library-section .lib-header button {
+      background: #1b4242;
+      border: none;
+      padding: 4px 14px;
+      border-radius: 30px;
+      color: #b9dddb;
+      font-size: 0.75rem;
+      border: 1px solid #2e6363;
+      cursor: pointer;
+    }
+    .library-section .lib-header input[type="file"] {
+      display: none;
+    }
+    .library-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 110px;
+      overflow-y: auto;
+      background: #0b2628;
+      padding: 8px 10px;
+      border-radius: 16px;
+      border: 1px solid #1d4545;
+    }
+    .library-tags .tag {
+      background: #1c4a4a;
+      padding: 3px 14px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      color: #c7e6e3;
+      border: 1px solid #2b6a6a;
+      white-space: nowrap;
+    }
+    .manual-add {
+      display: flex;
+      gap: 6px;
+      margin: 8px 0 0 0;
+      flex-wrap: wrap;
+    }
+    .manual-add input {
+      flex: 2 1 140px;
+      padding: 6px 12px;
+      border-radius: 40px;
+      border: 1px solid #2b4e50;
+      background: #1d3436;
+      color: #e2f0f0;
+      font-size: 0.85rem;
+    }
+    .manual-add button {
+      background: #1f4a4a;
+      border: none;
+      padding: 6px 18px;
+      border-radius: 40px;
+      color: #cde7e5;
+      border: 1px solid #2c6868;
+      cursor: pointer;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      max-width: 400px;
+      margin: auto;
+      background: #0f3a3a;
+      color: #daf0ed;
+      padding: 10px 18px;
+      border-radius: 60px;
+      box-shadow: 0 6px 20px #00000080;
+      border: 1px solid #2b7a7a;
+      font-size: 0.9rem;
+      text-align: center;
+      transition: 0.3s;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .empty-state {
+      color: #5d8585;
+      text-align: center;
+      padding: 20px 0;
+      font-style: italic;
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #133032;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #326a6a;
+      border-radius: 10px;
+    }
+    @media (max-width: 500px) {
+      .app { padding: 14px 10px; }
+      .tabs button { font-size: 0.7rem; padding: 6px 8px; }
+      .voice-bar { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <h1>
+    🧬 Neonatology Endorsement
+    <small>voice · library</small>
+  </h1>
+
+  <!-- Search -->
+  <div class="search-section">
+    <input type="text" id="searchInput" placeholder="Search by Name or MRN" />
+    <input type="text" id="keywordSearch" placeholder="🔍 Keyword across all" />
+    <button id="searchBtn">Search</button>
+    <button id="clearSearchBtn" style="background:#2a4a4a;">✕</button>
+  </div>
+
+  <!-- Result panel -->
+  <div class="result-panel" id="resultPanel">
+    <div class="empty-state">No patient selected · search above</div>
+  </div>
+
+  <!-- Patient header -->
+  <div class="patient-header" id="patientHeader">
+    <span class="name" id="patientName">—</span>
+    <span class="mrn" id="patientMrn">MRN: —</span>
+    <span style="font-size:0.8rem; color:#6d9e9e;" id="endorsementCount">0 entries</span>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs" id="tabContainer">
+    <button class="active" data-tab="history">History</button>
+    <button data-tab="clinical">Clinical</button>
+    <button data-tab="investigations">Investigations</button>
+    <button data-tab="plans">Plans</button>
+  </div>
+
+  <!-- Tab content -->
+  <div class="tab-content" id="tabContent">
+    <textarea id="tabTextarea" placeholder="Enter notes here… or use voice 🎤"></textarea>
+  </div>
+
+  <!-- Voice bar -->
+  <div class="voice-bar">
+    <button id="voiceBtn">🎤 Speak</button>
+    <span class="interim" id="interimText">press speak & talk</span>
+    <span style="font-size:0.7rem; color:#4f7d7d;" id="matchHint">library match</span>
+  </div>
+
+  <!-- Actions -->
+  <div class="action-row">
+    <button id="saveBtn" class="primary">💾 Save</button>
+    <button id="copyAllBtn">📋 Copy All</button>
+    <button id="newEndorsementBtn">➕ New</button>
+  </div>
+
+  <!-- Library manager -->
+  <div class="library-section">
+    <div class="lib-header">
+      <span style="font-weight:500;">📚 Word Library</span>
+      <button id="uploadPdfBtn">📄 Upload PDF</button>
+      <button id="uploadDocxBtn">📄 Upload .docx</button>
+      <button id="clearLibraryBtn" style="background:#3a3a3a;">Clear</button>
+      <span style="font-size:0.7rem; color:#4f7d7d;" id="libCount">0 terms</span>
+    </div>
+    <div class="manual-add">
+      <input type="text" id="newTermInput" placeholder="Add term manually…" />
+      <button id="addTermBtn">Add</button>
+    </div>
+    <div class="library-tags" id="libraryTags"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ──────────────────────────────────────────────────────────────
+  // 1. DATA LAYER (localStorage)
+  // ──────────────────────────────────────────────────────────────
+  const STORAGE_KEY = 'neonatology_endorsements';
+  const LIBRARY_KEY = 'neonatology_word_library';
+
+  let patients = {};      // { mrn: { name, mrn, dob, endorsements: [ ... ] } }
+  let wordLibrary = [];   // array of strings
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) patients = JSON.parse(raw);
+      else patients = getDefaultPatients();
+    } catch(e) { patients = getDefaultPatients(); }
+
+    try {
+      const lib = localStorage.getItem(LIBRARY_KEY);
+      if (lib) wordLibrary = JSON.parse(lib);
+      else wordLibrary = getDefaultLibrary();
+    } catch(e) { wordLibrary = getDefaultLibrary(); }
+    saveLibrary();
+    savePatients();
+  }
+
+  function savePatients() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(patients));
+  }
+
+  function saveLibrary() {
+    localStorage.setItem(LIBRARY_KEY, JSON.stringify(wordLibrary));
+    renderLibraryTags();
+    document.getElementById('libCount').textContent = wordLibrary.length + ' terms';
+  }
+
+  function getDefaultPatients() {
+    return {
+      'MRN001': {
+        name: 'Baby Smith',
+        mrn: 'MRN001',
+        dob: '2026-07-20',
+        endorsements: [
+          { id: '2026-07-22T14:30:00Z', date: '2026-07-22', time: '14:30',
+            history: 'Born at 33 weeks via C-section. APGAR 6/8.',
+            clinical: 'Stable on CPAP, respiratory rate 48, SpO2 94%',
+            investigations: 'Head US: normal. Chest X-ray: clear.',
+            plans: 'Continue feeds, monitor jaundice.' }
+        ]
+      },
+      'MRN002': {
+        name: 'Baby Jones',
+        mrn: 'MRN002',
+        dob: '2026-07-19',
+        endorsements: [
+          { id: '2026-07-21T08:15:00Z', date: '2026-07-21', time: '08:15',
+            history: 'Full term, vaginal delivery. Meconium staining.',
+            clinical: 'Mild tachypnea. Grunting resolved.',
+            investigations: 'CXR: mild opacities. Echo: normal.',
+            plans: 'Observe, IV antibiotics if worsens.' }
+        ]
+      },
+      'MRN003': {
+        name: 'Baby Patel',
+        mrn: 'MRN003',
+        dob: '2026-07-18',
+        endorsements: [
+          { id: '2026-07-20T22:00:00Z', date: '2026-07-20', time: '22:00',
+            history: 'Preterm (34w) with respiratory distress.',
+            clinical: 'On nasal cannula, mild retractions.',
+            investigations: 'Blood gas: pH 7.28, CO2 52.',
+            plans: 'Surfactant administration, continue CPAP.' }
+        ]
+      }
+    };
+  }
+
+ function getDefaultLibrary() {
+    // ─── From word library.txt (abbreviations & terms) ───
+    const abbrTerms = [
+      "2,4-DNPH 2,4-Dinitrophenylhydrazine",
+      "3-MCC 3-Methylcrotonyl-CoA carboxylase",
+      "17-OHP 17-Hydroxyprogesterone",
+      "A1AT alpha1-Antitrypsin",
+      "AAO2 Alveolar-to-arterial oxygen gradient",
+      "AAP American Academy of Pediatrics",
+      "a/A ratio Arterial/alveolar oxygen ratio",
+      "AATD alpha1-Antitrypsin deficiency",
+      "ABC Airway breathing circulation",
+      "ABR Auditory brainstem response",
+      "ABS Amniotic band syndrome",
+      "ACE Angiotensin-converting enzyme",
+      "ACF Asymmetric crying face",
+      "aCGH Array comparative genomic hybridization",
+      "AChR Acetylcholine receptor",
+      "ACIP Advisory Committee on Immunization Practices",
+      "ACLS Advanced Cardiac Life Support",
+      "ACMG American College of Medical Genetics",
+      "ACOG American College of Obstetricians and Gynecologists",
+      "ACT Activated clotting time",
+      "ACTH Adrenocorticotropic hormone",
+      "ADH Antidiuretic hormone",
+      "ADHD Attention deficit hyperactivity disorder",
+      "AED Automatic external defibrillator",
+      "aEEG Amplitude-integrated electroencephalography",
+      "AFB Acid-fast Bacillus",
+      "AFI Amniotic fluid index",
+      "AFP alpha-Fetoprotein",
+      "AGA Appropriate for gestational age",
+      "AGS Adrenogenital syndrome",
+      "AHA American Heart Association",
+      "AHT Abusive head trauma",
+      "AIDS Acquired immunodeficiency syndrome",
+      "AIS Amniotic infection syndrome",
+      "ALARA As low as reasonably achievable",
+      "ALGS Alagille syndrome",
+      "ALP Alkaline phosphatase",
+      "ALRI Acute lower respiratory tract infection",
+      "ALT Alanine aminotransferase",
+      "ALTE Apparent life-threatening event",
+      "AMC Arthrogryposis multiplex congenita",
+      "ANC Absolute neutrophil count",
+      "AOI Apnea of infancy",
+      "AOP Apnea of prematurity",
+      "AP Anteroposterior",
+      "Apgar Appearance pulse grimace activity respirations",
+      "aPTT Activated partial thromboplastin time",
+      "AR Autosomal recessive",
+      "ARC AIDS-related complex",
+      "ARDS Acute respiratory distress syndrome",
+      "ARF Acute renal failure",
+      "ART Assisted reproductive technology",
+      "AS Aortic stenosis",
+      "ASA Argininosuccinic aciduria",
+      "ASAP As soon as possible",
+      "ASD Atrial septal defect",
+      "ASPEN American Society for Parenteral and Enteral Nutrition",
+      "AST Aspartate aminotransferase",
+      "ATN Acute tubular necrosis",
+      "ATP Adenosine triphosphate",
+      "AV Atrioventricular",
+      "BA Biliary atresia",
+      "BAEP Brainstem auditory evoked potential",
+      "BCAA Branched-chain amino acids",
+      "BCG Bacille Calmette-Guerin",
+      "BD Base deficit",
+      "BE Base excess",
+      "BF Breast feeding",
+      "BIA Bacterial inhibition assay",
+      "BIND Bilirubin-induced neurologic dysfunction",
+      "BIO Binocular indirect ophthalmoscopy",
+      "BIOT Biotinidase deficiency",
+      "BLS Basic Life Support",
+      "BM Breast milk",
+      "BMC Bone mineral content",
+      "BMI Body mass index",
+      "BNP B-type natriuretic peptide",
+      "BNSM Benign neonatal sleep myoclonus",
+      "BP Blood pressure",
+      "BPD Biparietal diameter",
+      "BPD/CLD Bronchopulmonary dysplasia chronic lung disease",
+      "BPP Biophysical profile",
+      "BPSN Bernese Pain Scale for Neonates",
+      "BRUE Brief resolved unexplained event",
+      "BUN Blood urea nitrogen",
+      "BW Birthweight",
+      "BWS Beckwith-Wiedemann syndrome",
+      "CA Community acquired",
+      "CAGE Cerebral arterial gas embolism",
+      "CAH Congenital adrenal hyperplasia",
+      "CAKUT Congenital anomalies of the kidney and urinary tract",
+      "CAM Complementary and alternative medicine",
+      "CA-MRSA Community-acquired methicillin-resistant Staphylococcus aureus",
+      "CAP Caffeine for Apnea of Prematurity",
+      "cART Combination antiretroviral therapy",
+      "CAVSD Complete atrioventricular septal defect",
+      "CBC Complete blood count",
+      "CBF Cerebral blood flow",
+      "CBG Capillary blood gases",
+      "CBS Capillary blood sampling",
+      "CC Congenital chylothorax",
+      "CCAM Congenital cystic adenomatoid malformation",
+      "CCHB Congenital complete heart block",
+      "CCHD Critical congenital heart disease",
+      "CCHS Congenital central hypoventilation syndrome",
+      "CDC Centers for Disease Control and Prevention",
+      "CDH Congenital diaphragmatic hernia",
+      "CDG Congenital disorders of glycosylation",
+      "CDT Catheter-directed thrombolysis",
+      "cEEG Continuous conventional electroencephalogram",
+      "CF Cystic fibrosis",
+      "CFM Cerebral function monitor",
+      "CFRD Cystic fibrosis-related diabetes",
+      "CFU Colony-forming units",
+      "CGH Comparative genomic hybridization",
+      "cGMP Cyclic guanosine monophosphate",
+      "CH Congenital hydrocephalus",
+      "CHARGE Coloboma heart defects atresia choanae restricted growth genital abnormalities ear anomalies",
+      "CHD Congenital hip dislocation",
+      "CHF Congestive heart failure",
+      "CHG Chlorhexidine gluconate",
+      "CHI Congenital hyperinsulinism",
+      "CI Cardiac index",
+      "CICU Cardiac intensive care unit",
+      "CID Cytomegalic inclusion disease",
+      "CIS Cold injury syndrome",
+      "CLABSI Central line-associated bloodstream infections",
+      "CMA Chromosomal microarray analysis",
+      "CMTC Cutis marmorata telangiectatica congenita",
+      "CMV Cytomegalovirus",
+      "CNLDO Congenital nasolacrimal duct obstruction",
+      "CNS Central nervous system",
+      "CO Cardiac output",
+      "CO2 Carbon dioxide",
+      "COA Coarctation of aorta",
+      "COHb Carboxyhemoglobin",
+      "CONS Coagulase-negative staphylococci",
+      "CPAM Cystic pulmonary airway malformation",
+      "CPAP Continuous positive airway pressure",
+      "CPD Citrate phosphate dextrose",
+      "CPE Carbapenemase-producing Enterobacteriaceae",
+      "CPIP Chronic pulmonary insufficiency of prematurity",
+      "CPM Confined placental mosaicism",
+      "CPR Cardiopulmonary resuscitation",
+      "CPS Carbamoyl phosphate synthetase",
+      "CRI Catheter-related infection",
+      "CRIES Crying requires increased oxygen administration increased vital signs expression sleeplessness",
+      "CRL Crown-rump length",
+      "CRMS Cystic fibrosis transmembrane conductance regulator-related metabolic syndrome",
+      "CRP C-reactive protein",
+      "CRS Congenital rubella syndrome",
+      "CRT Capillary refill time",
+      "CSF Cerebrospinal fluid",
+      "CSII Continuous subcutaneous insulin infusion",
+      "CST Contraction stress test",
+      "CSTS Car seat tolerance screening",
+      "CSVT Cerebral sinovenous thrombosis",
+      "CT Congenital toxoplasmosis",
+      "CTA Computed tomography angiography",
+      "CTD Carnitine transport defect",
+      "CUD Carnitine uptake defect",
+      "CULLP Congenital unilateral lower lip palsy",
+      "cUS Cranial ultrasound",
+      "CVA Coxsackievirus A",
+      "CVAD Central venous access device",
+      "CVB Coxsackievirus B",
+      "CVC Central venous catheters",
+      "CVH Combined ventricular hypertrophy",
+      "CVI Cortical visual impairment",
+      "CVL Central venous line",
+      "CVP Central venous pressure",
+      "CVS Chorionic villus sampling",
+      "CXR Chest X-ray",
+      "CysC Cystatin C",
+      "CZS Congenital Zika syndrome",
+      "DAT Direct antibody test",
+      "DBP Diastolic blood pressure",
+      "DC Direct current",
+      "DCC Delayed cord clamping",
+      "DDAVP Desmopressin acetate",
+      "DDH Developmental dysplasia of hip",
+      "DDST Denver Developmental Screening Test",
+      "DDx Differential diagnosis",
+      "DEET N,N-Diethyl-meta-toluamide",
+      "DEND Developmental delay epilepsy neonatal diabetes",
+      "DENV Dengue virus",
+      "DES Diethylstilbestrol",
+      "DEX Dual-energy X-ray absorptiometry",
+      "DF Dengue fever",
+      "DFA Direct fluorescent antibody",
+      "DHA Docosahexaenoic acid",
+      "DHF Dengue hemorrhagic fever",
+      "DHM Donor human milk",
+      "DHT Dihydrotestosterone",
+      "DI Diabetes insipidus",
+      "DIC Disseminated intravascular coagulation",
+      "DICOM Digital Imaging and Communications in Medicine",
+      "DISIDA Diisopropyl iminodiacetic acid",
+      "DLIM Depressor labii inferioris muscle",
+      "DLIS Digoxin-like immunoreactive substance",
+      "DM Diabetes mellitus",
+      "DMSA Dimercaptosuccinic acid",
+      "DNR Do not resuscitate",
+      "DOA Dead on arrival",
+      "DOAC Direct oral anticoagulants",
+      "DOCA Deoxycorticosterone acetate",
+      "DORA Directory of rare analyses",
+      "DP Dorsalis pedis",
+      "DPT Diphtheria-pertussis-tetanus",
+      "DRIFT Drainage irrigation and fibrinolytic therapy",
+      "DS Double strength",
+      "DSD Disorder of sex development",
+      "DSS Dengue shock syndrome",
+      "DTaP Diphtheria and tetanus toxoids with acellular pertussis",
+      "DTI Diffusion tensor imaging",
+      "DTPA Diethylenetriamine penta-acetic acid",
+      "DTR Deep tendon reflexes",
+      "DV Ductus venosus",
+      "DVET Double-volume exchange transfusion",
+      "DVSNI Distress Scale for Ventilated Newborn Infants",
+      "DVT Deep venous thrombosis",
+      "DWI Diffusion-weighted imaging",
+      "DW-MRI Diffusion-weighted magnetic resonance imaging",
+      "Dx Diagnosis",
+      "DXA Dual energy X-ray absorptiometry",
+      "EA Esophageal atresia",
+      "EBL Estimated blood loss",
+      "EBV Epstein-Barr virus",
+      "ECF Extracellular fluid",
+      "ECG Electrocardiogram",
+      "ECHO Echocardiography",
+      "ECLS Extracorporeal life support",
+      "ECM External cardiac massage",
+      "ECMO Extracorporeal membrane oxygenation",
+      "ECP Eosinophil cationic protein",
+      "ECPR Extracorporeal cardiopulmonary resuscitation",
+      "ECS Elective cesarean section",
+      "ECW Extracellular water",
+      "EDC Estimated date of confinement",
+      "EDTA Ethylenediaminetetraacetic acid",
+      "EDV End-diastolic velocity",
+      "EEG Electroencephalogram",
+      "EFA Essential fatty acid",
+      "EFM Electronic fetal monitoring",
+      "EFW Estimated fetal weight",
+      "EHDI Early Hearing Detection and Intervention",
+      "EHEC Enterohemorrhagic Escherichia coli",
+      "EHMF Enfamil human milk fortifier",
+      "EHR Electronic health records",
+      "EIA Enzyme immunoassay",
+      "ELBW Extremely low birthweight",
+      "ELISA Enzyme-linked immunosorbent assay",
+      "ELSO Extracorporeal Life Support Organization",
+      "EMA Ethylmalonic encephalopathy",
+      "EME Early myoclonic encephalopathy",
+      "EMG Electromyogram",
+      "EMLA Eutectic mixture of lidocaine and prilocaine",
+      "EMR Electronic medical records",
+      "EMS Emergency medical services",
+      "EN Enteral nutrition",
+      "ENNS Early Neonatal Neurobehavioral Scale",
+      "ENT Ear nose throat",
+      "EOS Early-onset sepsis",
+      "EPO Erythropoietin",
+      "ERCP Endoscopic retrograde cholangiopancreatography",
+      "ESBL Extended-spectrum beta-lactamase",
+      "ESPGHAN European Society for Paediatric Gastroenterology Hepatology and Nutrition",
+      "ESR Erythrocyte sedimentation rate",
+      "ESRD End-stage renal disease",
+      "ET Ejection time",
+      "ETCOc End-tidal carbon monoxide",
+      "ETCO2 End-tidal carbon dioxide",
+      "ETROP Early Treatment for Retinopathy of Prematurity",
+      "ETT Endotracheal tube",
+      "EUGR Extrauterine growth restriction",
+      "EV Enterovirus",
+      "FAH Fumarylacetoacetate hydrolase",
+      "FANS Faceless Acute Neonatal Pain Scale",
+      "FAO Fatty acid oxidation",
+      "FAOD Fatty acid oxidation disorders",
+      "FAS Fetal alcohol syndrome",
+      "FBDS Fetal brain disruption sequence",
+      "FBG Fetal blood gas",
+      "FBS Fasting blood sugar",
+      "FD Forceps delivery",
+      "FDA Food and Drug Administration",
+      "FDP Fibrin degradation products",
+      "FE Fractional excretion",
+      "FENa Fractional excretion of sodium",
+      "FEUrea Fractional excretion of urea",
+      "FF Forefoot",
+      "FFA Free fatty acid",
+      "FFP Fresh-frozen plasma",
+      "FFTS Feto-fetal transfusion syndrome",
+      "FGR Fetal growth restriction",
+      "FH Fibular hemimelia",
+      "FHR Fetal heart rate",
+      "FHT Fetal heart tone",
+      "FiO2 Fraction of inspired oxygen",
+      "FIRS Fetal inflammatory response syndrome",
+      "FISH Fluorescence in situ hybridization",
+      "FLM Fetal lung maturity",
+      "FMH Fetomaternal hemorrhage",
+      "fMRI Functional magnetic resonance imaging",
+      "FMVS Federal Motor Vehicle Safety Standards",
+      "FOBT Fecal occult blood testing",
+      "FOCUS Focused cardiac ultrasound",
+      "FPIES Food protein-induced enterocolitis syndrome",
+      "FRC Functional residual capacity",
+      "FSH Follicle-stimulating hormone",
+      "FSP Fibrin split products",
+      "FTA-ABS Fluorescent treponemal antibody absorption",
+      "FTT Failure to thrive",
+      "FUO Fever of unknown origin",
+      "FVC Forced vital capacity",
+      "FVS Fetal varicella syndrome",
+      "Fx Fracture",
+      "G6PD Glucose-6-phosphate dehydrogenase",
+      "GA Gestational age",
+      "GA I Glutaric acidemia type I",
+      "GABA Gamma-aminobutyric acid",
+      "GALD Gestational alloimmune liver disease",
+      "GALE Galactose epimerase",
+      "GALK Galactokinase",
+      "GALT Galactose-1-phosphate uridylyltransferase",
+      "GBCA Gadolinium-based contrast agent",
+      "GBS Group B Streptococcus",
+      "GBV-C Hepatitis G virus",
+      "GC Gas chromatography",
+      "GCK Glucokinase",
+      "GCN Giant congenital nevi",
+      "G-CSF Granulocyte colony-stimulating factor",
+      "GDM Gestational diabetes mellitus",
+      "GE Gastroesophageal",
+      "GER Gastroesophageal reflux",
+      "GERD Gastroesophageal reflux disease",
+      "GFR Glomerular filtration rate",
+      "GGT Gamma-glutamyl transferase",
+      "GH Growth hormone",
+      "GI Gastrointestinal",
+      "GINA Genetic Information Nondiscrimination Act",
+      "GIR Glucose infusion rate",
+      "GLUT Glucose transporter",
+      "GM-CSF Granulocyte-macrophage colony-stimulating factor",
+      "GM/IVH Germinal matrix/intraventricular hemorrhage",
+      "GSD Glycogen synthase deficiency",
+      "GT Gastrostomy tubes",
+      "GTT Glucose tolerance test",
+      "GU Genitourinary",
+      "GVHD Graft-versus-host disease",
+      "HAA Hepatitis-associated antigen",
+      "HAART Highly active antiretroviral therapy",
+      "HADH 3-Hydroxyacyl-CoA dehydrogenase",
+      "HAV Hepatitis A virus",
+      "HB Hepatitis B",
+      "HBcAg Hepatitis B core antigen",
+      "HBeAg Hepatitis B e antigen",
+      "HBIG Hepatitis B immune globulin",
+      "HBOT Hyperbaric oxygen therapy",
+      "HBP High blood pressure",
+      "HBsAg Hepatitis B surface antigen",
+      "HBV Hepatitis B virus",
+      "HBW High birthweight",
+      "HC Head circumference",
+      "hCG Human chorionic gonadotropin",
+      "HCL Hydrochloride",
+      "HCM Hypertrophic cardiomyopathy",
+      "HCO3 Bicarbonate",
+      "Hct Hematocrit",
+      "HCV Hepatitis C virus",
+      "HCW Health care worker",
+      "HCY Homocystinuria",
+      "HD Hirschsprung disease",
+      "HDFN Hemolytic disease of the fetus and newborn",
+      "HDV Hepatitis D virus",
+      "HE Hereditary elliptocytosis",
+      "HEENT Head eyes ears nose throat",
+      "HELLP Hemolysis elevated liver enzymes low platelet count",
+      "HEV Hepatitis E virus",
+      "HF Hind foot",
+      "HFJV High-frequency jet ventilation",
+      "HFNC High-flow nasal cannula",
+      "HFO High-frequency oscillation",
+      "HFOV High-frequency oscillatory ventilation",
+      "HFPPV High-frequency positive-pressure ventilation",
+      "HFV High-frequency ventilation",
+      "Hgb Hemoglobin",
+      "HGV Hepatitis G virus",
+      "HHH Hyperornithinemia hyperammonemia homocitrullinemia",
+      "HHS Department of Health and Human Services",
+      "HHV Human herpes virus",
+      "HI Hypoxia-ischemia",
+      "HI/HA Hyperinsulinism hyperammonemia syndrome",
+      "HIDA Hepatobiliary iminodiacetic acid",
+      "HIE Hypoxic ischemic encephalopathy",
+      "HIG Hyperimmune globulin",
+      "HIV Human immunodeficiency virus",
+      "HLA Human leukocyte antigen",
+      "HLHS Hypoplastic left heart syndrome",
+      "HM Human milk",
+      "HMBANA Human Milk Banking Association of North America",
+      "HMD Hyaline membrane disease",
+      "HMO Human milk oligosaccharides",
+      "HPA Human platelet antigen",
+      "HPeV Human Parechovirus",
+      "HPF High-power field",
+      "HPLC High-performance liquid chromatography",
+      "HPS Hypertrophic pyloric stenosis",
+      "HR Heart rate",
+      "HRC Heart rate characteristics",
+      "HS Hereditary spherocytosis",
+      "HSM Hepatosplenomegaly",
+      "HSV Herpes simplex virus",
+      "HT Healing touch",
+      "HTLV Human T-cell lymphotropic virus",
+      "HTN Hypertension",
+      "Hx History",
+      "IAA Interrupted aortic arch",
+      "IAP Intrapartum antibiotic prophylaxis",
+      "IAT Indirect antiglobulin technique",
+      "iCa Ionized calcium",
+      "ICH Intracranial hemorrhage",
+      "ICN Intensive care nursery",
+      "ICP Intracranial pressure",
+      "ICPH Intracerebellar parenchymal hemorrhage",
+      "ICS Intercostal space",
+      "ICU Intensive care unit",
+      "ICW Intracellular water",
+      "ID Internal diameter",
+      "IDAM Infant of drug-abusing mother",
+      "IDDM Insulin-dependent diabetes mellitus",
+      "IDM Infant of diabetic mother",
+      "I:E Inspiratory-to-expiratory ratio",
+      "IEM Inborn error of metabolism",
+      "IFA Immunofluorescent antibody assay",
+      "Ig Immunoglobulin",
+      "IG Immune globulin",
+      "I/G Insulin-to-glucose ratio",
+      "IgA Immunoglobulin A",
+      "IgE Immunoglobulin E",
+      "IGF Insulin-like growth factor",
+      "IGRA Interferon-gamma release assays",
+      "IHPS Idiopathic infantile hypertrophic pyloric stenosis",
+      "IL Interleukin",
+      "ILAE International League Against Epilepsy",
+      "ILCOR International Consensus on Cardiopulmonary Resuscitation",
+      "IM Intramuscular",
+      "IMV Intermittent mandatory ventilation",
+      "IND Investigational new drug",
+      "INF Intravenous nutritional feedings",
+      "iNO Inhaled nitric oxide",
+      "INR International normalized ratio",
+      "INRGSS International Neuroblastoma Risk Group Staging System",
+      "INSS International Neuroblastoma Staging System",
+      "INSURE Intubation-surfactant-extubation",
+      "IO Intraosseous",
+      "IOI Intraosseous infusion",
+      "IPPB Intermittent positive-pressure breathing",
+      "IPPV Intermediate positive-pressure ventilation",
+      "IPV Inactivated poliovirus vaccine",
+      "IQ Intelligence quotient",
+      "IRT Immunoreactive trypsinogen",
+      "ISAGA Immunosorbent agglutination assay",
+      "ISAM Infant of substance-abusing mother",
+      "ISG Immune serum globulin",
+      "ISSD Infantile free sialic acid storage disorder",
+      "IT Intrathecal",
+      "ITP Idiopathic thrombocytopenic purpura",
+      "IUGR Intrauterine growth restriction",
+      "IUT Intrauterine transfusion",
+      "IV Intravenous",
+      "IVA Isovaleric acidemia",
+      "IVC Inferior vena cava",
+      "IVH Intraventricular hemorrhage",
+      "IVIG Intravenous immunoglobulin",
+      "IVP Intravenous pyelogram",
+      "IWL Insensible water loss",
+      "JEB Junctional epidermolysis bullosa",
+      "JODM Juvenile-onset diabetes mellitus",
+      "KC Kangaroo care",
+      "KDIGO Kidney Disease Improving Global Outcomes",
+      "KHPE Kasai hepatic portoenterostomy",
+      "KIM-1 Kidney injury molecule-1",
+      "KMC Kangaroo mother care",
+      "KOH Potassium hydroxide",
+      "KSD Kernicterus spectrum disorder",
+      "KSHV Kaposi sarcoma-associated herpes virus",
+      "KUB Kidneys ureter bladder",
+      "LA Left atrium",
+      "LAD Left axis deviation",
+      "LAE Left atrial enlargement",
+      "LAH Left atrial hypertrophy",
+      "LBBB Left bundle branch block",
+      "LBC Lamellar body count",
+      "LBW Low birthweight",
+      "LCAD Long-chain acyl-CoA dehydrogenase",
+      "LCHAD Long-chain 3-hydroxyacyl-CoA dehydrogenase deficiency",
+      "LCMN Large congenital melanocytic nevus",
+      "LCPUFAs Long-chain polyunsaturated fatty acids",
+      "LDH Lactate dehydrogenase",
+      "LEDs Light-emitting diodes",
+      "LFT Liver function tests",
+      "LGA Large for gestational age",
+      "LH Luteinizing hormone",
+      "LISA Less invasive surfactant administration",
+      "LLD Limb length discrepancy",
+      "LLL Left lower lobe",
+      "LLQ Left lower quadrant",
+      "LMA Laryngeal mask airway",
+      "LMP Last menstrual period",
+      "LMPT Late and moderately preterm",
+      "LMWH Low molecular weight heparin",
+      "LOS Late-onset sepsis",
+      "LP Lumbar puncture",
+      "LPS Lipopolysaccharide",
+      "LR Lactated Ringer's solution",
+      "L-S ratio Lecithin-to-sphingomyelin ratio",
+      "L-T4 Levothyroxine",
+      "LV Left ventricle",
+      "LVH Left ventricular hypertrophy",
+      "LVO Left ventricular output",
+      "LVOTO Left ventricular outflow tract obstruction",
+      "MA Metatarsus adductus",
+      "MAC Minimum alveolar concentration",
+      "MAP Mean arterial pressure",
+      "MAS Meconium aspiration syndrome",
+      "MBC Minimum bactericidal concentration",
+      "MBD Metabolic bone disease",
+      "MC Most common",
+      "MCA Multiple congenital anomaly",
+      "MCAD Medium-chain acyl-CoA dehydrogenase",
+      "MCA-PSV Middle cerebral artery peak systolic velocity",
+      "MCD Multiple carboxylase deficiency",
+      "MCH Mean cell hemoglobin",
+      "MCHC Mean cell hemoglobin concentration",
+      "MCT Medium-chain triglyceride",
+      "MCV Mean cell volume",
+      "MDCT Multidetector computed tomography",
+      "MDI Metered dose inhaler",
+      "MDR3 Multidrug resistance protein 3",
+      "M.E.N.D. Mommies Enduring Neonatal Death",
+      "mEq Milliequivalent",
+      "MG Myasthenia gravis",
+      "MgSO4 Magnesium sulfate",
+      "MH-TPA Micro hemagglutination assay for Treponema pallidum",
+      "MI Myocardial infarction",
+      "MIC Minimum inhibitory concentration",
+      "MIST Minimally invasive surfactant treatment",
+      "mL Milliliter",
+      "mm Millimeter",
+      "MMA Methylmalonic acidemia",
+      "MMI Methimazole",
+      "MMR Measles-mumps-rubella vaccine",
+      "MN Micronucleus",
+      "MOMS Management of Myelomeningocele Study",
+      "mOsm Milliosmole",
+      "MPH Massive pulmonary hemorrhage",
+      "MPS-I Mucopolysaccharidosis type I",
+      "MPS-II Mucopolysaccharidosis type II",
+      "MR Mitral regurgitation",
+      "MRA Magnetic resonance arteriography",
+      "MRCP Magnetic resonance cholangiopancreatography",
+      "mrem Millirem",
+      "MRI Magnetic resonance imaging",
+      "MRS Magnetic resonance spectroscopy",
+      "MRSA Methicillin-resistant Staphylococcus aureus",
+      "MRV Magnetic resonance venography",
+      "MS Mitral stenosis",
+      "MS/MS Tandem mass spectrometry",
+      "MSAF Meconium-stained amniotic fluid",
+      "MSAFP Maternal serum alpha-fetoprotein",
+      "MSSA Methicillin-susceptible Staphylococcus aureus",
+      "MSUD Maple syrup urine disease",
+      "MTCT Mother-to-child transmission",
+      "MV Minute volume",
+      "MVI Multiple vitamin infusion",
+      "MVP Maximum vertical pocket",
+      "MZ Monozygotic",
+      "NAA Nucleic acid amplification",
+      "NAAT Nucleic acid amplification testing",
+      "NACS Neurologic and adaptive capacity score",
+      "NAIT Neonatal alloimmune thrombocytopenia",
+      "NANN National Association of Neonatal Nurses",
+      "NAPA N-Acetylprocainamide",
+      "NAS Neonatal abstinence syndrome",
+      "NASPGHAN North American Society for Pediatric Gastroenterology Hepatology and Nutrition",
+      "NBAS Neonatal behavior assessment scale",
+      "NBS New Ballard score",
+      "NBW Normal birthweight",
+      "NCBI National Center for Biotechnology and Information",
+      "nCPAP Nasal continuous positive airway pressure",
+      "NCV Nerve conduction velocity",
+      "NDM Neonatal diabetes mellitus",
+      "NE Norepinephrine",
+      "NEC Necrotizing enterocolitis",
+      "NESS National Enterovirus Surveillance System",
+      "NETS Neonatal emergency transport services",
+      "NFCS Neonatal Facial Coding System",
+      "NFKB Nuclear factor-kappa B",
+      "NG Nasogastric",
+      "NGAL Neutrophil gelatinase-associated lipocalin",
+      "NGS Next-generation sequencing",
+      "NHLBI National Heart Lung and Blood Institute",
+      "NICHD National Institute of Child Health and Human Development",
+      "NICHDNRN National Institute of Child Health and Human Development Neonatal Research Network",
+      "NICU Neonatal intensive care unit",
+      "NIDCAP Newborn Individualized Developmental Care and Assessment Program",
+      "NIPPV Nasal intermittent positive-pressure ventilation",
+      "NIPS Neonatal Infant Pain Scale",
+      "NIPT Noninvasive prenatal testing",
+      "NIRS Near-infrared spectroscopy",
+      "NISCH Neonatal ichthyosis and sclerosing cholangitis",
+      "NIV Noninvasive ventilation",
+      "NKH Nonketotic hyperglycinemia",
+      "Nl Normal",
+      "NLDO Nasolacrimal duct obstruction",
+      "NMR Nuclear magnetic resonance",
+      "NNP Neonatal nurse practitioner",
+      "NNS Nonnutritive sucking",
+      "NNTs Neonatal teams",
+      "NO Nitric oxide",
+      "NO2 Nitric dioxide",
+      "NOHK Nonoliguric hyperkalemia",
+      "NORD National Organization for Rare Disorders",
+      "NP Nasopharyngeal",
+      "N-PASS Neonatal Pain Agitation and Sedation Scale",
+      "NPCPAP Nasopharyngeal continuous positive airway pressure",
+      "NPO Nothing by mouth",
+      "NPV Negative predictive value",
+      "NRL Nonreference laboratories",
+      "NRN Neonatal Research Network",
+      "NRP Neonatal Resuscitation Program",
+      "NS Normal saline",
+      "NS1 Nonstructural protein 1",
+      "NSAID Nonsteroidal anti-inflammatory drug",
+      "NSR Normal sinus rhythm",
+      "NST Nonstress test",
+      "NSVD Normal spontaneous vaginal delivery",
+      "NT Nasotracheal",
+      "NTA Nontreponemal antibody test",
+      "NTB Necrotizing tracheobronchitis",
+      "NTBC 2-(2-Nitro-4-trifluoromethylbenzoyl)-1,3-cyclohexanedione",
+      "NTDs Neural tube defects",
+      "NTE Neutral thermal environment",
+      "NTEC Neonatal transient eosinophilic colitis",
+      "NTG Nitroglycerin",
+      "NTL Nasal tragus length",
+      "NTT Nontreponemal test",
+      "NVP Nevirapine",
+      "O2 Oxygen",
+      "OA Organic aciduria",
+      "OAE Otoacoustic emission",
+      "OB Obstetrics",
+      "OCP Oral contraceptive pill",
+      "OCT Oxytocin challenge test",
+      "OD Outer diameter",
+      "OFC Occipital frontal circumference",
+      "OG Orogastric",
+      "OI Oxygenation index",
+      "OM Otitis media",
+      "OMIM Online Mendelian Inheritance in Man",
+      "ON Ophthalmia neonatorum",
+      "OPHTH Ophthalmic",
+      "OPV Oral poliovirus vaccine",
+      "OR Operating room",
+      "OSA Obstructive sleep apnea",
+      "Osm Osmolality",
+      "OTC Over the counter",
+      "OU Both eyes",
+      "OWB Oscillating waterbed",
+      "oz Ounce",
+      "P Para",
+      "PA Pulmonary artery",
+      "PAC Premature atrial contraction",
+      "PaCO2 Partial pressure of carbon dioxide arterial",
+      "PAF Platelet-activating factor",
+      "PAHO Pan American Health Organization",
+      "PAIN Pain Assessment in Neonates",
+      "PAL Pacifier-Activated Lullaby",
+      "PALS Pediatric Advanced Life Support",
+      "PAMF-TSL Palo Alto Medical Foundation Toxoplasma Serology Laboratory",
+      "PaO2 Partial pressure of oxygen",
+      "PAP Pulmonary artery pressure",
+      "PAPP-A Pregnancy-associated plasma protein A",
+      "PAPVR Partial anomalies pulmonary venous return",
+      "PAT Paroxysmal atrial tachycardia",
+      "PB Periodic breathing",
+      "PBF Pulmonary blood flow",
+      "PBLC Premature birth living child",
+      "PBP Perinatal bereavement program",
+      "PCA Postconceptional age",
+      "PCC Prothrombin complex concentrate",
+      "PCE Pericardial effusion",
+      "PCEP Perinatal Continuing Education Program",
+      "PCG Pneumocardiogram",
+      "PCN Penicillin",
+      "PCP Pneumocystis jiroveci pneumonia",
+      "PCR Polymerase chain reaction",
+      "PCT Procalcitonin",
+      "PCVC Percutaneous central venous catheter",
+      "PCWP Pulmonary capillary wedge pressure",
+      "PD Peritoneal drainage",
+      "PDA Patent ductus arteriosus",
+      "PDE Phosphodiesterase",
+      "PDH Pyruvate dehydrogenase",
+      "PDHM Pasteurized donor human milk",
+      "PE Pleural effusion",
+      "PEA Pulseless electrical activity",
+      "PEEP Positive end-expiratory pressure",
+      "PEP Postexposure prophylaxis",
+      "PES Pediatric Endocrine Society",
+      "PET Partial exchange transfusion",
+      "PetCO2 Partial pressure of end-tidal carbon dioxide",
+      "PETS Pediatric emergency transport service",
+      "PF Purpura fulminans",
+      "PF24 Plasma frozen 24",
+      "PFC Persistent fetal circulation",
+      "PFFD Proximal focal femoral deficiency",
+      "pfHb Plasma free hemoglobin",
+      "PFIC Progressive familial intrahepatic cholestasis",
+      "PFO Patent foramen ovale",
+      "PFT Pulmonary function test",
+      "PG Phosphatidylglycerol",
+      "PGDM Pregestational diabetes mellitus",
+      "PGE Prostaglandin E",
+      "PGE1 Prostaglandin E1",
+      "PGE2 Prostaglandin E2",
+      "PGI2 Prostaglandin I2",
+      "PH Pulmonary hemorrhage",
+      "Phe Phenylalanine",
+      "PHH Posthemorrhagic hydrocephalus",
+      "PHN Pulmonary hypertension",
+      "PHS Polycythemia hyperviscosity syndrome",
+      "PI Pulsatility index",
+      "PICC Peripherally inserted central catheter",
+      "PICU Pediatric intensive care unit",
+      "PID Pelvic inflammatory disease",
+      "PIE Pulmonary interstitial emphysema",
+      "PIH Postinfectious hydrocephalus",
+      "PIP Peak inspiratory pressure",
+      "PIPP-R Premature Infant Pain Profile-Revised",
+      "PIV Peripheral intravenous",
+      "PIVKA-II Protein induced by vitamin K absence-II",
+      "PKU Phenylketonuria",
+      "PLV Partial liquid ventilation",
+      "PM At night",
+      "PMA Postmenstrual age",
+      "PMH Past medical history",
+      "PMN Polymorphonuclear neutrophil",
+      "PN Parenteral nutrition",
+      "PNA Postnatal age",
+      "PNAC Parenteral nutrition-associated conjugated hyperbilirubinemia",
+      "PNALD Parenteral nutrition-associated liver disease",
+      "PNCV Peripheral nerve conduction velocity",
+      "PNDM Permanent neonatal diabetes mellitus",
+      "PO By mouth",
+      "POCUS Point-of-care ultrasound",
+      "POSNA Pediatric Orthopedic Society of North America",
+      "PPC Pediatric palliative care",
+      "PPD Purified protein derivative",
+      "PPHN Persistent pulmonary hypertension of the newborn",
+      "PPI Proton pump inhibitor",
+      "ppm Parts per million",
+      "PPN Peripheral parenteral nutrition",
+      "pProm Preterm premature rupture of membranes",
+      "PPS Peripheral pulmonic stenosis",
+      "PPV Positive-pressure ventilation",
+      "PR Per rectum",
+      "PRAE Perioperative respiratory adverse events",
+      "PRBC Packed red blood cells",
+      "PRN As needed",
+      "PRNT Plaque reduction neutralization test",
+      "PRO Prolinemia",
+      "PROM Premature rupture of membranes",
+      "PROP Propionic acidemia",
+      "PS Pulmonary stenosis",
+      "PSV Peak systolic velocity",
+      "PT Prothrombin time",
+      "PTB Preterm birth",
+      "PTH Parathyroid hormone",
+      "PTL Preterm labor",
+      "PTNB Preterm newborn",
+      "PTT Partial thromboplastin time",
+      "PTTN Prolonged transient tachypnea of the newborn",
+      "PTU Propylthiouracil",
+      "PTX Pneumothorax",
+      "PUBS Percutaneous umbilical blood sampling",
+      "PUFA Polyunsaturated fatty acids",
+      "PUV Posterior urethral valves",
+      "PVC Premature ventricular contraction",
+      "PV Processus vaginalis",
+      "PVD Posthemorrhagic ventricular dilation",
+      "PVET Peripheral vessel exchange transfusion",
+      "PVG Portal venous gas",
+      "PVH Periventricular hemorrhage",
+      "PVHI Periventricular hemorrhagic infarction",
+      "PVL Periventricular leukomalacia",
+      "PVR Pulmonary vascular resistance",
+      "PVS Percussion vibration suctioning",
+      "PVT Portal vein thrombosis",
+      "RA Right atrium",
+      "RAD Right axis deviation",
+      "RAE Right atrial enlargement",
+      "RAH Right atrial hypertrophy",
+      "RAST Radioallergosorbent test",
+      "RAT Renal artery thrombosis",
+      "RBBB Right bundle branch block",
+      "RBC Red blood cell",
+      "RCT Randomized controlled trial",
+      "RDA Recommended dietary allowance",
+      "RDC Reversed differential cyanosis",
+      "RDS Respiratory distress syndrome",
+      "REDV Reversed end-diastolic velocity",
+      "RFI Renal failure index",
+      "RFM Respiratory function monitor",
+      "rFVIIa Recombinant factor VIIa",
+      "Rh Rhesus factor",
+      "rhAPC Recombinant human activated protein C",
+      "rhEPO Recombinant human erythropoietin",
+      "RI Resistance index",
+      "RIA Radioimmunoassay",
+      "RIVUR Randomized intervention for children with vesicoureteral reflux",
+      "RL Ringer's lactate",
+      "RLF Retrolental fibroplasia",
+      "RLL Right lower lobe",
+      "RLQ Right lower quadrant",
+      "RML Right middle lobe",
+      "RN Registered nurse",
+      "R/O Rule out",
+      "ROM Range of motion",
+      "ROP Retinopathy of prematurity",
+      "ROS Review of systems",
+      "RP% Reticulated platelet percentages",
+      "RPR Rapid plasma reagin",
+      "RR Relative risk",
+      "rRT-PCR Real-time reverse transcriptase polymerase chain reaction",
+      "RSI Rapid sequence intubation",
+      "rSo2 Regional hemoglobin oxygen saturation",
+      "RSS Respiratory severity score",
+      "RSV Respiratory syncytial virus",
+      "RT Rubella titer",
+      "RTA Renal tubular acidosis",
+      "rTPA Recombinant tissue plasminogen activator",
+      "RT-PCR Reverse transcriptase-polymerase chain reaction",
+      "RTU Ready to use",
+      "RUL Right upper lobe",
+      "RUQ Right upper quadrant",
+      "RUSP Recommended Uniform Screening Panel",
+      "RV Right ventricle",
+      "RVH Right ventricular hypertrophy",
+      "RVT Renal vein thrombosis",
+      "Rx Treatment",
+      "SA Sinoatrial",
+      "SAAG Serum-to-ascites albumin gradient",
+      "SAE Serious adverse event",
+      "SAH Subarachnoid hemorrhage",
+      "SaO2 Measurement of arterial oxygen saturation",
+      "SBA Suprapubic bladder aspiration",
+      "sBPD Severe bronchopulmonary dysplasia",
+      "SBL Soy bean lipid",
+      "SBP Systolic blood pressure",
+      "SC Subcutaneous",
+      "SCAD Short-chain acyl-CoA dehydrogenase deficiency",
+      "SCC Staphylococcal cassette chromosome",
+      "SCFN Subcutaneous fat necrosis",
+      "SCID Severe combined immune deficiency",
+      "SCM Sternocleidomastoid muscle",
+      "SCr Serum creatinine",
+      "SD Standard deviation",
+      "SDA Strand displacement amplification",
+      "SDH Subdural hemorrhage",
+      "SEH Subependymal hemorrhage",
+      "SEM Systolic ejection murmur",
+      "SEP Somatosensory evoked potential",
+      "SFH Symphysis-fundal height",
+      "SGA Small for gestational age",
+      "SGOT Serum glutamic oxaloacetic transaminase",
+      "SGPT Serum glutamic pyruvic transaminase",
+      "SHC Selective head cooling",
+      "SHMF Similac human milk fortifier",
+      "SIADH Syndrome of inappropriate antidiuretic hormone",
+      "SIDS Sudden infant death syndrome",
+      "SIMV Synchronized intermittent mandatory ventilation",
+      "SIP Spontaneous intestinal perforation",
+      "SIRS Systemic inflammatory response syndrome",
+      "SK Streptokinase",
+      "SLE Systemic lupus erythematosus",
+      "SMX Sulfamethoxazole",
+      "Sn Tin",
+      "SNAP II Score for Neonatal Acute Physiology II",
+      "SNC Selective neonatal chemoprophylaxis",
+      "SNHL Sensorineural hearing loss",
+      "SNIPPV Synchronized nasal intermittent positive-pressure ventilation",
+      "SnMP Tin mesoporphyrin",
+      "SNP Single nucleotide polymorphism",
+      "SOB Shortness of breath",
+      "SOS Speed of sound",
+      "SpO2 Oxygen saturation measured by pulse oximetry",
+      "SQ Subcutaneous",
+      "SS Sensorial stimulation",
+      "SSC Skin-to-skin contact",
+      "SSEP Somatosensory evoked potential",
+      "SSKI Saturated solution of potassium iodide",
+      "SSRI Selective serotonin reuptake inhibitors",
+      "SSSS Staphylococcal scalded skin syndrome",
+      "STA Specific treponemal antibody",
+      "STAT Immediately",
+      "STD Sexually transmitted disease",
+      "STL Sternal length",
+      "STOP-ROP Supplemental Therapeutic Oxygen for Prethreshold Retinopathy of Prematurity",
+      "SUN Scale for Use in Newborns",
+      "Supp Supplement",
+      "Susp Suspension",
+      "SVC Superior vena cava",
+      "SVD Spontaneous vaginal delivery",
+      "SvO2 Venous oxygen saturation",
+      "SVR Systemic vascular resistance",
+      "SVT Supraventricular tachycardia",
+      "SWC Sleep-wake cycle",
+      "SWI Sterile water for injection",
+      "Sx Symptom",
+      "Sz Seizure",
+      "T Testosterone",
+      "T4 Thyroxine",
+      "T1DM Type 1 diabetes mellitus",
+      "T2DM Type 2 diabetes mellitus",
+      "TA Tricuspid atresia",
+      "TAC Truncus arteriosus communis",
+      "TA-GVHD Transfusion-associated graft-versus-host disease",
+      "TAPVC Total anomalous pulmonary venous connection",
+      "TAR Thrombocytopenia and absent radius syndrome",
+      "TB Tuberculosis",
+      "TBG Thyroid-binding globulin",
+      "TBL Total body-loading dose",
+      "TBLC Term birth living child",
+      "TBW Total body water",
+      "tCa Total serum calcium",
+      "TcB Transcutaneous bilirubinometry",
+      "TcPCO2 Transcutaneous carbon dioxide tension",
+      "TcPO2 Transcutaneous oxygen tension",
+      "TD Transdermal",
+      "Tdap Tetanus diphtheria and pertussis",
+      "TDxFLM II TDx fetal lung maturity assay",
+      "TE Tracheoesophageal",
+      "TEF Tracheoesophageal fistula",
+      "TEG Thromboelastography",
+      "TENS Transcutaneous electric nerve stimulation",
+      "TEWL Transepidermal water loss",
+      "TFP Trifunctional protein deficiency",
+      "TFT Thyroid function test",
+      "TGA Transposition of the great arteries",
+      "TGV Transposition of the great vessels",
+      "TH Therapeutic hypothermia",
+      "THAM Tris-hydroxymethyl aminomethane",
+      "THAN Transient hyperammonemia of the newborn",
+      "Ti Inspiratory time",
+      "TI Tricuspid incompetence",
+      "tid Three times daily",
+      "TIPP Trial of indomethacin prophylaxis in preterm infants",
+      "TIV Trivalent inactivated influenza vaccine",
+      "TJP Tight-junction protein",
+      "TLC Total lung capacity",
+      "TLV Total liquid ventilation",
+      "TLR-4 Toll-like receptor-4",
+      "TM Tympanic membrane",
+      "TMA Transcription-mediated amplification",
+      "TNDM Transient neonatal diabetes mellitus",
+      "TNF Tumor necrosis factor",
+      "TNMG Transient neonatal myasthenia gravis",
+      "TNPM Transient neonatal pustular melanosis",
+      "TOF Tetralogy of Fallot",
+      "TORCH Toxoplasmosis other rubella cytomegalovirus herpes simplex",
+      "TORCHZ Toxoplasmosis other rubella cytomegalovirus herpes simplex Zika",
+      "TOW Term optimal weight",
+      "TOXO Toxoplasmosis",
+      "tPA Tissue plasminogen activator",
+      "TP-CIA Treponema pallidum chemiluminescent assay",
+      "TP-EIA Treponema pallidum enzyme immunoassay",
+      "TP-PA Treponema pallidum particle agglutination",
+      "TPN Total parenteral nutrition",
+      "TPR Total peripheral resistance",
+      "TPO Thrombopoietin",
+      "TR Tricuspid regurgitation",
+      "TRAGI Transfusion-related acute gut injury",
+      "TRALI Transfusion-related acute lung injury",
+      "TREC T-cell receptor excision circles",
+      "TRH Thyrotropin-releasing hormone",
+      "TS Tricuspid stenosis",
+      "TSB Total serum bilirubin",
+      "TSH Thyroid-stimulating hormone",
+      "TSHR Thyroid-stimulating hormone receptor",
+      "TSOACs Target-specific oral anticoagulants",
+      "TSP Toxoplasma serologic profile",
+      "TST Tuberculin skin testing",
+      "TT Thrombin time",
+      "TTN Transient tachypnea of the newborn",
+      "TTTS Twin-twin transfusion syndrome",
+      "TTV Transfusion-transmitted virus",
+      "TV Tidal volume",
+      "TYR1 Tyrosinemia type 1",
+      "UA Umbilical artery",
+      "U/A Urinalysis",
+      "UAC Umbilical artery catheter",
+      "UC Umbilical cord",
+      "UCM Umbilical cord milking",
+      "UDCA Ursodeoxycholic acid",
+      "UDPGT Uridine diphosphate glucuronyl transferase",
+      "UDT Undescended testis",
+      "UFH Unfractionated heparin",
+      "UGI Upper gastrointestinal",
+      "UK Urokinase",
+      "ULN Upper limits of normal",
+      "UPD Uniparental disomy",
+      "UPEP Urine protein electrophoresis",
+      "UPI Uteroplacental insufficiency",
+      "UPJ Ureteropelvic junction",
+      "URI Upper respiratory infection",
+      "US Ultrasound",
+      "USP U.S. Pharmacopeia",
+      "USPSTF US Preventive Services Task Force",
+      "UtA Uterine artery",
+      "UTD Urinary tract dilation",
+      "UTI Urinary tract infection",
+      "UV Umbilical vein",
+      "UVC Umbilical vein catheter",
+      "VA Venoarterial",
+      "VA-ECLS Venoarterial extracorporeal life support",
+      "VATER Vertebral anomalies anal atresia tracheoesophageal fistula radial renal dysplasia",
+      "VBG Venous blood gas",
+      "VC Vital capacity",
+      "VCUG Voiding cystourethrogram",
+      "VDRL Venereal Disease Research Laboratory",
+      "VE Vacuum extraction",
+      "VEEG Video electroencephalogram",
+      "VEGF Vascular endothelial growth factor",
+      "VEP Visual evoked potential",
+      "VER Visual evoked response",
+      "VF Ventricular fibrillation",
+      "VHBW Very high birthweight",
+      "VISA Vancomycin-intermediate Staphylococcus aureus",
+      "VKDB Vitamin K deficiency bleeding",
+      "VLBW Very low birthweight",
+      "VLCAD Very long-chain acyl-CoA dehydrogenase deficiency",
+      "VLCFA Very-long-chain fatty acids",
+      "VM Ventriculomegaly",
+      "VMA Vanillylmandelic acid",
+      "VP Ventriculoperitoneal",
+      "VQ Ventilation-perfusion",
+      "VRE Vancomycin-resistant Enterococcus",
+      "VREF Vancomycin-resistant Enterococcus faecium",
+      "VRSA Vancomycin-resistant Staphylococcus aureus",
+      "VSD Ventricular septal defect",
+      "VSS Vital signs stable",
+      "VST Venous sinus thrombosis",
+      "VT Ventricular tachycardia",
+      "Vt Tidal volume",
+      "VTV Volume-targeted ventilation",
+      "VUE Villitis of unknown etiology",
+      "VUR Vesicoureteral reflux",
+      "VUS Variant of uncertain significance",
+      "VV Venovenous",
+      "VV-ECLS Venovenous extracorporeal life support",
+      "vWD von Willebrand disease",
+      "vWF von Willebrand factor",
+      "VZV Varicella-zoster virus",
+      "VZIG Varicella-zoster immune globulin",
+      "WAGR Wilms tumor aniridia genitourinary anomalies intellectual disability",
+      "WBC White blood cell",
+      "WES Whole-exosome sequencing",
+      "WGS Whole-genome sequencing",
+      "WHO World Health Organization",
+      "WNL Within normal limits",
+      "WNV West Nile virus",
+      "WPW Wolff-Parkinson-White syndrome",
+      "X-ALD X-Linked adrenoleukodystrophy",
+      "XR Extended release",
+      "ZDV Zidovudine",
+      "ZIKV Zika virus",
+      "ZnMP Zinc mesoporphyrin",
+      // Common clinical terms from the word library file
+      "full term",
+      "preterm",
+      "late preterm",
+      "weeks",
+      "gestational age",
+      "Postmenstrual age",
+      "abdominal circumference",
+      "abdominal circumference",
+      "abdominal distension",
+      "abdominal masses",
+      "abdominal radiography",
+      "abdominal ultrasonography",
+      "abdominal wall defects",
+      "ABO incompatibility",
+      "abscesses",
+      "acid-base balance",
+      "acid-fast Bacillus smear",
+      "acne neonatorum",
+      "acrocephaly",
+      "acrocyanosis",
+      "acropustulosis",
+      "acute kidney injury",
+      "acute tubular necrosis",
+      "acyanotic heart disease",
+      "Adams-Oliver syndrome",
+      "adrenal crisis",
+      "adrenal hemorrhage",
+      "adrenal insufficiency",
+      "aerophagia",
+      "aganglionic megacolon",
+      "air bronchograms",
+      "air embolism",
+      "air leak syndromes",
+      "airway hemangiomas",
+      "airway obstruction",
+      "Alagille syndrome",
+      "albumin",
+      "allergic colitis",
+      "allergic enterocolitis",
+      "alopecia",
+      "alveolar-to-arterial oxygen gradient",
+      "amniotic band syndrome",
+      "amniotic fluid",
+      "anemia",
+      "anencephaly",
+      "anorectal malformation",
+      "anorectal manometry",
+      "anotia",
+      "antenatal testicular torsion",
+      "aortic arch thrombosis",
+      "aortic stenosis",
+      "Apgar scores",
+      "aphonia",
+      "aplasia cutis congenita",
+      "apnea",
+      "arachnodactyly",
+      "Arnold-Chiari malformation",
+      "arrhythmias",
+      "arterial blood gases",
+      "arterial ischemic stroke",
+      "arterial thrombosis",
+      "arthrogryposis multiplex congenita",
+      "ascites",
+      "asphyxia",
+      "asymmetric crying face",
+      "asymmetric septal hypertrophy",
+      "atelectasis",
+      "atrial fibrillation",
+      "atrial flutter",
+      "atrial septal defects",
+      "atrioventricular block",
+      "auditory brainstem response",
+      "autopsy",
+      "azotemia",
+      "Babkin reflex",
+      "bacterial infections",
+      "Ballard score",
+      "Barlow maneuver",
+      "barotrauma",
+      "barrel chest",
+      "Beckwith-Wiedemann syndrome",
+      "benign neonatal hemangiomatosis",
+      "benign neonatal myoclonus",
+      "benign neonatal sleep myoclonus",
+      "benzodiazepines",
+      "beractant",
+      "Berdon syndrome",
+      "biliary atresia",
+      "biliary cysts",
+      "bilirubin encephalopathy",
+      "birth injuries",
+      "birthmarks",
+      "birth trauma",
+      "bladder exstrophy",
+      "bladder catheterization",
+      "blood banking",
+      "blood cultures",
+      "blood pressure",
+      "blood transfusions",
+      "bloody stool",
+      "blueberry muffin baby",
+      "Bohn nodules",
+      "bowel perforation",
+      "brachial plexus injuries",
+      "brachycephaly",
+      "bradycardia",
+      "brain abscesses",
+      "breastfeeding",
+      "bronchopneumonia",
+      "bronchopulmonary dysplasia",
+      "bronchoscopy",
+      "bronze baby syndrome",
+      "Brushfield spots",
+      "budesonide",
+      "buried penis",
+      "café-au-lait spots",
+      "calcaneovalgus foot",
+      "calcifications",
+      "calcitonin",
+      "calcium levels",
+      "camptodactyly",
+      "Candida infections",
+      "capillary blood gases",
+      "capillary refill time",
+      "caput succedaneum",
+      "carbamazepine",
+      "carbamyl phosphate synthetase deficiency",
+      "carbon dioxide partial pressure",
+      "cardiac arrhythmias",
+      "cardiac tamponade",
+      "cardiomegaly",
+      "cardiomyopathy",
+      "cardioversion",
+      "car seat tolerance screening",
+      "cataracts",
+      "cavernous hemangioma",
+      "cellulitis",
+      "central line-associated bloodstream infections",
+      "central nervous system",
+      "cephalohematoma",
+      "cerebellar hemorrhage",
+      "cerebral blood flow",
+      "cerebral infarction",
+      "cerebral sinovenous thrombosis",
+      "cerebral vein thrombosis",
+      "cerebrospinal fluid",
+      "CHARGE syndrome",
+      "cherry red spot",
+      "chest physiotherapy",
+      "chest radiography",
+      "chest tube placement",
+      "Chilaiditi syndrome",
+      "chlamydial infections",
+      "choanal atresia",
+      "choledochal cysts",
+      "cholestasis",
+      "chorionic villus testing",
+      "chromosomal abnormalities",
+      "chromosomal microarray",
+      "chronic kidney disease",
+      "chylothorax",
+      "circumcision",
+      "clavicular fractures",
+      "cleft lip",
+      "cleft palate",
+      "clinodactyly",
+      "clitoromegaly",
+      "clubfoot",
+      "coagulation studies",
+      "coagulopathies",
+      "coarctation of the aorta",
+      "cold injury syndrome",
+      "colitis",
+      "collodion infant",
+      "colobomas",
+      "colonoscopy",
+      "colony-forming units",
+      "colostomy",
+      "common atrioventricular canal",
+      "communicating hydroceles",
+      "compartment syndrome",
+      "complete blood count",
+      "computed tomography",
+      "congenital adrenal hyperplasia",
+      "congenital anomalies",
+      "congenital diaphragmatic hernia",
+      "congenital heart disease",
+      "congenital hyperinsulinism",
+      "congenital hypothyroidism",
+      "congenital lobar emphysema",
+      "congenital mesoblastic nephroma",
+      "congenital nasolacrimal duct obstruction",
+      "congenital pulmonary airway malformation",
+      "congenital rubella syndrome",
+      "congenital Zika syndrome",
+      "congestive heart failure",
+      "conjunctivitis",
+      "constipation",
+      "contraction stress test",
+      "contrast studies",
+      "Coombs test",
+      "copper deficiency",
+      "cord blood banking",
+      "Cornelia de Lange syndrome",
+      "corneal injury",
+      "corticosteroids",
+      "cortisol deficiency",
+      "costello syndrome",
+      "cow milk protein-based formulas",
+      "cradle cap",
+      "craniosynostosis",
+      "craniotabes",
+      "C-reactive protein",
+      "Crigler-Najjar syndrome",
+      "cryoprecipitate",
+      "cryptorchidism",
+      "Cushing syndrome",
+      "cutaneous disorders",
+      "cutis marmorata",
+      "cyanosis",
+      "cyanotic heart disease",
+      "cystic fibrosis",
+      "cystic hygroma",
+      "cystic kidney disease",
+      "cystic pulmonary airway malformations",
+      "cystoscopy",
+      "cytomegalovirus infection",
+      "dacryocystitis",
+      "dacryostenosis",
+      "death",
+      "deep vein thrombosis",
+      "defibrillation",
+      "deformations",
+      "dehydration",
+      "delayed cord clamping",
+      "dengue infection",
+      "dental lamina cysts",
+      "dermal melanocytosis",
+      "dermatitis",
+      "developmental dysplasia of the hip",
+      "dexamethasone",
+      "dextro-transposition of the great arteries",
+      "diabetes mellitus",
+      "diabetic embryopathy",
+      "diaper rash",
+      "diaphragmatic hernia",
+      "diarrhea",
+      "diastasis rectus abdominis",
+      "diastematomyelia",
+      "diazepam",
+      "diazoxide",
+      "differential cyanosis",
+      "diffuse neonatal hemangiomatosis",
+      "diffusion tensor imaging",
+      "DiGeorge syndrome",
+      "digoxin",
+      "dilated loops of bowel",
+      "dimercaptosuccinic acid",
+      "diphtheria",
+      "direct fluorescent antibody tests",
+      "disseminated intravascular coagulation",
+      "diuretics",
+      "dobutamine",
+      "dopamine",
+      "Doppler imaging",
+      "dornase alfa",
+      "double-bubble sign",
+      "double-volume exchange transfusion",
+      "Down syndrome",
+      "doxapram",
+      "doxycycline",
+      "drug screens",
+      "drug withdrawal",
+      "dry skin",
+      "Dubin-Johnson syndrome",
+      "Dubowitz method",
+      "duodenal atresia",
+      "duodenal obstruction",
+      "duplication cysts",
+      "dysmorphic features",
+      "dysostosis multiplex",
+      "dysplasias",
+      "dyspnea",
+      "Eagle-Barrett syndrome",
+      "early-onset sepsis",
+      "ear pits",
+      "Ebstein anomaly",
+      "ecchymoses",
+      "echocardiography",
+      "ectodermal dysplasias",
+      "ectopic beats",
+      "edema",
+      "Edwards syndrome",
+      "electrocardiography",
+      "electroencephalography",
+      "electrolyte disturbances",
+      "electromyography",
+      "elliptocytosis",
+      "embolism",
+      "empyema",
+      "enalapril",
+      "encephalocele",
+      "encephalopathy",
+      "endocardial cushion defects",
+      "endocarditis",
+      "endocrine disorders",
+      "endoscopic retrograde cholangiopancreatography",
+      "endoscopy",
+      "endotracheal intubation",
+      "endotracheal tube",
+      "end-tidal carbon dioxide monitoring",
+      "enteral feeding",
+      "enterocolitis",
+      "enterostomy",
+      "enteroviral infection",
+      "enzyme-linked immunosorbent assay",
+      "epicanthal folds",
+      "epidermolysis bullosa",
+      "epidural hematoma",
+      "epilepsy",
+      "epinephrine",
+      "epispadias",
+      "Epstein pearls",
+      "Erb-Duchenne paralysis",
+      "erythema toxicum",
+      "erythromycin",
+      "erythropoiesis",
+      "erythropoietin",
+      "esophageal atresia",
+      "esophageal perforation",
+      "esophageal varices",
+      "esophagitis",
+      "esophagography",
+      "essential fatty acids",
+      "estimated fetal weight",
+      "ethambutol",
+      "ethics",
+      "euthyroid sick syndrome",
+      "evoked potentials",
+      "exchange transfusion",
+      "extracellular fluid",
+      "extracorporeal life support",
+      "extracorporeal membrane oxygenation",
+      "extravasation",
+      "extremely low birthweight",
+      "eye discharge",
+      "facial nerve palsy",
+      "failure to thrive",
+      "familial neonatal epilepsy",
+      "familial neonatal jaundice",
+      "famotidine",
+      "Fanconi syndrome",
+      "fat embolism",
+      "fat necrosis",
+      "fatty acid oxidation defects",
+      "fecal occult blood testing",
+      "feeding intolerance",
+      "femoral artery thrombosis",
+      "femoral fractures",
+      "fentanyl",
+      "fetal alcohol syndrome",
+      "fetal growth restriction",
+      "fetal heart rate monitoring",
+      "fetal lung maturity",
+      "fetal varicella syndrome",
+      "fetomaternal hemorrhage",
+      "fibrinogen",
+      "fibrin split products",
+      "fifth disease",
+      "Finnegan score",
+      "floppy ears",
+      "fluconazole",
+      "fludrocortisone",
+      "fluid challenge",
+      "fluid overload",
+      "fluid restriction",
+      "fluorescein dye",
+      "folate",
+      "folic acid",
+      "folinic acid",
+      "follicle-stimulating hormone",
+      "fontanelles",
+      "food protein-induced enterocolitis",
+      "forceps delivery",
+      "formula",
+      "fosphenytoin",
+      "fractures",
+      "fragile X syndrome",
+      "fresh-frozen plasma",
+      "fructose intolerance",
+      "functional residual capacity",
+      "fungal infections",
+      "furosemide",
+      "gabapentin",
+      "galactosemia",
+      "Galeazzi sign",
+      "ganciclovir",
+      "gastric perforation",
+      "gastric residuals",
+      "gastric tube placement",
+      "gastritis",
+      "gastroenteritis",
+      "gastroesophageal reflux",
+      "gastroesophageal reflux disease",
+      "gastrointestinal bleeding",
+      "gastrointestinal obstruction",
+      "gastrointestinal perforation",
+      "gastroschisis",
+      "gastrostomy",
+      "Gaucher disease",
+      "gender assignment",
+      "general appearance",
+      "genetic counseling",
+      "genetic testing",
+      "genitourinary disorders",
+      "gentamicin",
+      "germinal matrix hemorrhage",
+      "gestational age",
+      "gestational diabetes mellitus",
+      "gestational alloimmune liver disease",
+      "giant hairy nevi",
+      "Gilbert syndrome",
+      "gingival cysts",
+      "glabellar reflex",
+      "glaucoma",
+      "glossoptosis",
+      "glucagon",
+      "glucocorticoids",
+      "glucose infusion rate",
+      "glucose-6-phosphate dehydrogenase deficiency",
+      "glucose transporter deficiency",
+      "glutaric acidemia",
+      "glycogen storage disease",
+      "glycopyrrolate",
+      "goiter",
+      "golden hour",
+      "gonadal dysgenesis",
+      "gonorrhea",
+      "graft-versus-host disease",
+      "granulocyte colony-stimulating factor",
+      "grasp reflex",
+      "group B Streptococcus",
+      "growth charts",
+      "growth hormone deficiency",
+      "grunting",
+      "Haemophilus influenzae",
+      "hair collar sign",
+      "haloperidol",
+      "hamartomas",
+      "hand hygiene",
+      "harlequin fetus",
+      "head circumference",
+      "healing touch",
+      "hearing assessment",
+      "heart defects",
+      "heart murmurs",
+      "heart rate",
+      "heliox",
+      "hemangioendotheliomas",
+      "hemangiomas",
+      "hematochezia",
+      "hematocrit",
+      "hematomas",
+      "hematuria",
+      "hemoglobinopathies",
+      "hemolysis",
+      "hemolytic disease",
+      "hemophilia",
+      "hemorrhage",
+      "hemorrhagic disease",
+      "hemothorax",
+      "heparin",
+      "hepatitis",
+      "hepatobiliary scintigraphy",
+      "hepatoblastoma",
+      "hepatomegaly",
+      "hepatorenal tyrosinemia",
+      "hepatosplenomegaly",
+      "herbal medicine",
+      "hereditary elliptocytosis",
+      "hereditary fructose intolerance",
+      "hereditary spherocytosis",
+      "hernias",
+      "herpes simplex virus",
+      "high-frequency oscillatory ventilation",
+      "high-frequency ventilation",
+      "high-risk delivery",
+      "high-risk infants",
+      "hip dysplasia",
+      "Hirschsprung disease",
+      "histoplasmosis",
+      "HIV infection",
+      "hoarseness",
+      "holocarboxylase synthetase deficiency",
+      "homeopathy",
+      "homocystinuria",
+      "Horner syndrome",
+      "hospice care",
+      "human chorionic gonadotropin",
+      "human immunodeficiency virus",
+      "human milk",
+      "humeral fractures",
+      "hyaline membrane disease",
+      "hydranencephaly",
+      "hydrocele",
+      "hydrocephalus",
+      "hydrochlorothiazide",
+      "hydrocortisone",
+      "hydronephrosis",
+      "hydrops fetalis",
+      "hydrothorax",
+      "21-hydroxylase deficiency",
+      "hyperaldosteronism",
+      "hyperammonemia",
+      "hyperbaric oxygen therapy",
+      "hyperbilirubinemia",
+      "hypercalcemia",
+      "hypercapnia",
+      "hyperchloremia",
+      "hyperglycemia",
+      "hyperinsulinemia",
+      "hyperinsulinism",
+      "hyperkalemia",
+      "hypermagnesemia",
+      "hypernatremia",
+      "hyperoxia",
+      "hyperphosphatemia",
+      "hyperpigmentation",
+      "hyperproteinemia",
+      "hypertension",
+      "hyperthermia",
+      "hyperthyroidism",
+      "hypertonia",
+      "hypertransfusion",
+      "hypertrichosis",
+      "hypertrophic cardiomyopathy",
+      "hypertrophic pyloric stenosis",
+      "hyperventilation",
+      "hyperviscosity",
+      "hypervolemia",
+      "hyphema",
+      "hypoadrenalism",
+      "hypoalbuminemia",
+      "hypocalcemia",
+      "hypochloremia",
+      "hypoganglionosis",
+      "hypoglycemia",
+      "hypokalemia",
+      "hypomagnesemia",
+      "hypomelanosis of Ito",
+      "hyponatremia",
+      "hypopharyngeal perforation",
+      "hypopigmentation",
+      "hypopituitarism",
+      "hypoplasia",
+      "hypoplastic left heart syndrome",
+      "hypoplastic left colon syndrome",
+      "hypoplastic lung disease",
+      "hypoplastic urethra",
+      "hypospadias",
+      "hypotension",
+      "hypothermia",
+      "hypothyroidism",
+      "hypotonia",
+      "hypotonic hyponatremia",
+      "hypotrichosis",
+      "hypoventilation",
+      "hypovolemia",
+      "hypoxemia",
+      "hypoxia",
+      "hypoxic ischemic encephalopathy",
+      "ibuprofen",
+      "ichthyoses",
+      "icterus",
+      "idiopathic neonatal hepatitis",
+      "idiopathic thrombocytopenic purpura",
+      "ileal atresia",
+      "ileostomy",
+      "ileus",
+      "immune globulin",
+      "immune thrombocytopenia",
+      "immunoglobulins",
+      "impetigo",
+      "inborn errors of metabolism",
+      "incontinentia pigmenti",
+      "indomethacin",
+      "infantile hypertrophic pyloric stenosis",
+      "infantile polycystic kidney disease",
+      "infantile seborrheic dermatitis",
+      "infection",
+      "inferior vena cava thrombosis",
+      "inflammation",
+      "infliximab",
+      "influenza",
+      "inguinal hernia",
+      "inhalational analgesia",
+      "inhaled nitric oxide",
+      "insensible water loss",
+      "inspiratory stridor",
+      "inspissated bile syndrome",
+      "insulin",
+      "insulin-like growth factor",
+      "insulin resistance",
+      "interferon-gamma release assays",
+      "interleukin",
+      "intermittent mandatory ventilation",
+      "intermittent positive-pressure ventilation",
+      "international normalized ratio",
+      "interrupted aortic arch",
+      "intestinal atresia",
+      "intestinal duplications",
+      "intestinal ischemia",
+      "intestinal microbiome",
+      "intestinal obstruction",
+      "intestinal perforation",
+      "intracerebellar parenchymal hemorrhage",
+      "intracerebral hemorrhage",
+      "intracranial hemorrhage",
+      "intracranial pressure",
+      "intrahepatic cholestasis",
+      "intraocular hemorrhage",
+      "intraosseous infusion",
+      "intrapartum antibiotic prophylaxis",
+      "intrathecal",
+      "intrauterine growth restriction",
+      "intrauterine transfusion",
+      "intravenous immunoglobulin",
+      "intraventricular hemorrhage",
+      "intussusception",
+      "iron deficiency",
+      "isoniazid",
+      "isovaleric acidemia",
+      "jaundice",
+      "jejunal atresia",
+      "jitteriness",
+      "joint contractures",
+      "kangaroo care",
+      "Kasabach-Merritt syndrome",
+      "Kasai procedure",
+      "kernicterus",
+      "ketoacidosis",
+      "ketoconazole",
+      "kidney injury molecule-1",
+      "Klumpke palsy",
+      "labetalol",
+      "lactate dehydrogenase",
+      "lactic acidosis",
+      "lactoferrin",
+      "Lamaze technique",
+      "lamellar body count",
+      "lamivudine",
+      "lamotrigine",
+      "lansoprazole",
+      "lanugo",
+      "large for gestational age",
+      "laryngeal mask airway",
+      "laryngeal edema",
+      "laryngomalacia",
+      "laryngotracheal esophageal cleft",
+      "late-onset sepsis",
+      "latex allergy",
+      "lecithin-to-sphingomyelin ratio",
+      "left ventricular hypertrophy",
+      "lethargy",
+      "leukocoria",
+      "levetiracetam",
+      "levothyroxine",
+      "lidocaine",
+      "linezolid",
+      "lipid",
+      "Listeria monocytogenes",
+      "liver biopsy",
+      "liver function tests",
+      "liver transplantation",
+      "lobar emphysema",
+      "local anesthetics",
+      "long-chain acyl-CoA dehydrogenase",
+      "long-chain polyunsaturated fatty acids",
+      "lorazepam",
+      "low birthweight",
+      "low molecular weight heparin",
+      "Lucey-Driscoll syndrome",
+      "lumbar puncture",
+      "luteinizing hormone",
+      "Lyme disease",
+      "lymph nodes",
+      "lysosomal storage disorders",
+      "macrocephaly",
+      "macrodactyly",
+      "macroglossia",
+      "macrosomia",
+      "macrotia",
+      "macular hemangioma",
+      "macules",
+      "magnesium sulfate",
+      "magnetic resonance angiography",
+      "magnetic resonance cholangiopancreatography",
+      "magnetic resonance imaging",
+      "magnetic resonance spectroscopy",
+      "malformations",
+      "Mallory-Weiss syndrome",
+      "malrotation",
+      "maple syrup urine disease",
+      "maternal serum alpha-fetoprotein",
+      "maximum vertical pocket",
+      "mean arterial pressure",
+      "mean cell hemoglobin",
+      "mean cell volume",
+      "measles-mumps-rubella",
+      "mechanical ventilation",
+      "Meckel diverticulum",
+      "meconium",
+      "meconium aspiration syndrome",
+      "meconium ileus",
+      "meconium obstruction",
+      "meconium peritonitis",
+      "meconium plug",
+      "meconium-stained amniotic fluid",
+      "medium-chain acyl-CoA dehydrogenase deficiency",
+      "medium-chain triglycerides",
+      "megacolon",
+      "melanocytic nevus",
+      "melanocytosis",
+      "melena",
+      "melena neonatorum",
+      "meningitis",
+      "meningocele",
+      "meningomyelocele",
+      "meperidine",
+      "meropenem",
+      "mesenteric artery thrombosis",
+      "mesenteric cysts",
+      "mesenteric venous thrombosis",
+      "mesoblastic nephroma",
+      "metabolic acidosis",
+      "metabolic alkalosis",
+      "metabolic bone disease",
+      "metabolic disorders",
+      "metabolic syndrome",
+      "metatarsus adductus",
+      "metatarsus valgus",
+      "metatarsus varus",
+      "metformin",
+      "methadone",
+      "methemoglobinemia",
+      "methicillin-resistant Staphylococcus aureus",
+      "methimazole",
+      "methotrexate",
+      "methyldopa",
+      "methylmalonic acidemia",
+      "methylphenidate",
+      "methylprednisolone",
+      "methylxanthines",
+      "metoclopramide",
+      "metronidazole",
+      "micafungin",
+      "microcephaly",
+      "micrognathia",
+      "microphthalmia",
+      "microspherocytes",
+      "microtia",
+      "midazolam",
+      "milia",
+      "miliaria",
+      "milk scan",
+      "milrinone",
+      "mineralocorticoids",
+      "minocycline",
+      "minoxidil",
+      "minute ventilation",
+      "mirtazapine",
+      "mitochondrial disorders",
+      "mitral regurgitation",
+      "mitral stenosis",
+      "Moebius syndrome",
+      "Mongolian spots",
+      "monosomy X",
+      "montelukast",
+      "Moro reflex",
+      "morphine",
+      "mortality rate",
+      "MRSA infection",
+      "mucocele",
+      "mucous fistulas",
+      "multicystic dysplastic kidney disease",
+      "multicystic encephalomalacia",
+      "multiple carboxylase deficiency",
+      "multiple congenital anomalies",
+      "multiple gestation",
+      "mupirocin",
+      "muscle tone",
+      "music therapy",
+      "myasthenia gravis",
+      "myasthenic syndromes",
+      "mycophenolate",
+      "myelomeningocele",
+      "myocardial infarction",
+      "myoclonic encephalopathy",
+      "myoclonus",
+      "myotonic dystrophy",
+      "nafcillin",
+      "naloxone",
+      "naproxen",
+      "nasal cannula",
+      "nasal flaring",
+      "nasal intermittent positive-pressure ventilation",
+      "nasogastric tube",
+      "nasolacrimal duct obstruction",
+      "nasotracheal intubation",
+      "natal teeth",
+      "near-infrared spectroscopy",
+      "nebulized hypertonic saline",
+      "neck-righting reflex",
+      "necrotizing enterocolitis",
+      "necrotizing tracheobronchitis",
+      "nefazodone",
+      "nelfinavir",
+      "neonatal abstinence syndrome",
+      "neonatal alloimmune thrombocytopenia",
+      "neonatal behavior assessment scale",
+      "neonatal encephalopathy",
+      "neonatal giant cell hepatitis",
+      "neonatal hemochromatosis",
+      "neonatal hyperexcitability syndrome",
+      "neonatal intensive care unit",
+      "neonatal opsoclonus",
+      "neonatal teeth",
+      "neonatal thyrotoxicosis",
+      "neonatal toxic shock syndrome",
+      "neonatal transient eosinophilic colitis",
+      "neonatal transport",
+      "neoplasms",
+      "nephroblastoma",
+      "nephrocalcinosis",
+      "nephrogenic syndrome of inappropriate antidiuresis",
+      "nephropathies",
+      "nerve conduction velocity",
+      "neural tube defects",
+      "neuroblastoma",
+      "neurocutaneous syndromes",
+      "neurodevelopmental disability",
+      "neurofibromatosis",
+      "neuroimaging",
+      "neurologic disorders",
+      "neuromuscular blocking agents",
+      "neuromuscular disorders",
+      "neuronal intestinal dysplasia",
+      "neuroplasticity",
+      "neutropenia",
+      "nevirapine",
+      "nevus",
+      "newborn screening",
+      "next-generation sequencing",
+      "nicardipine",
+      "Niemann-Pick disease",
+      "nifedipine",
+      "nitric oxide",
+      "nitrofurantoin",
+      "nitroglycerin",
+      "nitroprusside",
+      "nonketotic hyperglycinemia",
+      "nonnutritive sucking",
+      "nonoliguric hyperkalemia",
+      "nonreactive nonstress test",
+      "nonstress test",
+      "nonthyroidal illness syndrome",
+      "Noonan syndrome",
+      "norepinephrine",
+      "normal saline",
+      "nortriptyline",
+      "nuchal translucency",
+      "nucleic acid amplification testing",
+      "nystagmus",
+      "nystatin",
+      "obstetric anesthesia",
+      "obstructive airway disease",
+      "obstructive sleep apnea",
+      "octreotide",
+      "olanzapine",
+      "oligohydramnios",
+      "oliguria",
+      "omega-3 polyunsaturated fatty acids",
+      "omeprazole",
+      "omphalitis",
+      "omphalocele",
+      "ondansetron",
+      "ophthalmia neonatorum",
+      "ophthalmologic examinations",
+      "opioids",
+      "oral candidiasis",
+      "oral contraceptives",
+      "organic acidemias",
+      "organic acidurias",
+      "organomegaly",
+      "ornithine transcarbamylase deficiency",
+      "orogastric tube",
+      "orotracheal intubation",
+      "Ortolani test",
+      "oseltamivir",
+      "osmolality",
+      "osmotic diuresis",
+      "osteocalcin",
+      "osteogenesis imperfecta",
+      "osteomalacia",
+      "osteomyelitis",
+      "osteopathy",
+      "osteopenia of prematurity",
+      "osteoporosis",
+      "ostomy",
+      "otitis media",
+      "otoacoustic emission",
+      "ovarian cysts",
+      "ovarian differentiation",
+      "ovarian failure",
+      "oxacillin",
+      "oxycodone",
+      "oxygen index",
+      "oxygen partial pressure",
+      "oxygen saturation",
+      "oxygen supplementation",
+      "oxygen therapy",
+      "oxyhemoglobin dissociation curve",
+      "packed red blood cells",
+      "pain assessment",
+      "pain management",
+      "palivizumab",
+      "palliative care",
+      "palmar grasp",
+      "pamidronate",
+      "pancuronium",
+      "panhypopituitarism",
+      "pantoprazole",
+      "papaverine",
+      "paracentesis",
+      "paracervical block",
+      "paralytic ileus",
+      "paralyzing agents",
+      "parasagittal cerebral injury",
+      "parasitic infections",
+      "parathyroid hormone",
+      "paravertebral block",
+      "parechovirus infection",
+      "paregoric",
+      "parenteral nutrition",
+      "parenteral nutrition-associated liver disease",
+      "parotitis",
+      "paroxetine",
+      "paroxysmal extreme pain disorder",
+      "paroxysmal tonic downgaze",
+      "partial exchange transfusion",
+      "partial pressure of arterial oxygen",
+      "partial thromboplastin time",
+      "parvovirus B19",
+      "Patau syndrome",
+      "patent ductus arteriosus",
+      "patent omphalomesenteric duct",
+      "patent urachus",
+      "Pavlik harness",
+      "peak inspiratory pressure",
+      "pectus carinatum",
+      "pectus excavatum",
+      "pediculosis",
+      "penicillin",
+      "penile torsion",
+      "penis",
+      "pentobarbital",
+      "peptic ulcer disease",
+      "percutaneous arterial catheterization",
+      "percutaneous central venous catheter",
+      "percutaneous umbilical blood sampling",
+      "pericardial effusion",
+      "pericardial tamponade",
+      "pericardiocentesis",
+      "perineal groove",
+      "perineal tear",
+      "periodic breathing",
+      "perioral cyanosis",
+      "peripheral arterial thrombosis",
+      "peripheral intravenous catheterization",
+      "peripherally inserted central catheter",
+      "peripheral nerve block",
+      "peripheral perfusion index",
+      "peripheral thrombosis",
+      "peristomal hernia",
+      "peritoneal dialysis",
+      "peritoneal drainage",
+      "peritoneal fluid leak",
+      "peritonitis",
+      "periventricular hemorrhage",
+      "periventricular hemorrhagic infarction",
+      "periventricular leukomalacia",
+      "Perlman syndrome",
+      "permethrin",
+      "peroxisomal disorders",
+      "persistent fetal circulation",
+      "persistent pulmonary hypertension of the newborn",
+      "personal protective equipment",
+      "pertussis",
+      "petechiae",
+      "pH",
+      "pharyngeal perforation",
+      "phencyclidine",
+      "phenobarbital",
+      "phenothiazines",
+      "phenotype",
+      "phentolamine",
+      "phenylalanine",
+      "phenylketonuria",
+      "phenytoin",
+      "phimosis",
+      "phlebitis",
+      "phlebotomy",
+      "phosphatidylglycerol",
+      "phosphodiesterase",
+      "phosphorus",
+      "phototherapy",
+      "phrenic nerve injury",
+      "physical examination",
+      "physiologic cutis marmorata",
+      "piebaldism",
+      "Pierre Robin syndrome",
+      "pigeon chest",
+      "pituitary deficiency",
+      "placental insufficiency",
+      "plagiocephaly",
+      "plantar grasp",
+      "plaque reduction neutralization test",
+      "plasma",
+      "plasma renin activity",
+      "platelet count",
+      "platelet dysfunction",
+      "platelet transfusion",
+      "plethora",
+      "pleural effusion",
+      "pneumatosis intestinalis",
+      "Pneumocystis jiroveci",
+      "pneumomediastinum",
+      "pneumonia",
+      "pneumopericardium",
+      "pneumoperitoneum",
+      "pneumoretroperitoneum",
+      "pneumothorax",
+      "point-of-care ultrasound",
+      "polycystic kidney disease",
+      "polycythemia",
+      "polydactyly",
+      "polyhydramnios",
+      "polymerase chain reaction",
+      "polymyxin B",
+      "polysomnography",
+      "polysyndactyly",
+      "polythelia",
+      "Pompe disease",
+      "ponderal index",
+      "poractant alfa",
+      "porencephaly",
+      "portal vein thrombosis",
+      "portal venous air",
+      "port wine stain",
+      "positional deformities",
+      "positive end-expiratory pressure",
+      "positive-pressure ventilation",
+      "positive support reflex",
+      "positron emission tomography",
+      "postconceptional age",
+      "posterior urethral valves",
+      "posthemorrhagic hydrocephalus",
+      "posthemorrhagic ventricular dilation",
+      "postmenstrual age",
+      "postnatal age",
+      "postpyloric tube placement",
+      "postural drainage",
+      "potassium",
+      "potassium chloride",
+      "potassium hydroxide",
+      "Potter sequence",
+      "Prader-Willi syndrome",
+      "preauricular pits",
+      "preauricular skin tags",
+      "prebiotics",
+      "prednisolone",
+      "prednisone",
+      "pregabalin",
+      "pregnancy",
+      "premature atrial beats",
+      "premature rupture of membranes",
+      "prematurity",
+      "prenatal ultrasound",
+      "presepsin",
+      "preterm birth",
+      "preterm formulas",
+      "preterm infants",
+      "preterm labor",
+      "priapism",
+      "prickly heat",
+      "prilocaine",
+      "primidone",
+      "probiotics",
+      "procainamide",
+      "procalcitonin",
+      "prochlorperazine",
+      "proctocolitis",
+      "progressive familial intrahepatic cholestasis",
+      "prokinetic agents",
+      "propionic acidemia",
+      "propofol",
+      "propranolol",
+      "propylthiouracil",
+      "prostacyclin",
+      "prostaglandin",
+      "protamine",
+      "protein C",
+      "protein hydrolysate",
+      "prothrombin complex concentrate",
+      "prothrombin time",
+      "proton pump inhibitors",
+      "proximal focal femoral deficiency",
+      "prune belly syndrome",
+      "pseudoaneurysms",
+      "pseudocyanosis",
+      "pseudoephedrine",
+      "pseudohematuria",
+      "pseudohermaphroditism",
+      "pseudohyperkalemia",
+      "pseudohypokalemia",
+      "pseudohyponatremia",
+      "pseudomenses",
+      "pseudopneumoperitoneum",
+      "pseudothrombocytopenia",
+      "psoriasis",
+      "ptosis",
+      "pudendal block",
+      "pulmonary atresia",
+      "pulmonary edema",
+      "pulmonary embolism",
+      "pulmonary hemorrhage",
+      "pulmonary hemosiderosis",
+      "pulmonary hypertension",
+      "pulmonary hypoplasia",
+      "pulmonary infarction",
+      "pulmonary interstitial emphysema",
+      "pulmonary sequestration",
+      "pulmonary stenosis",
+      "pulmonary vascular resistance",
+      "pulsatility index",
+      "pulse oximetry",
+      "purpura",
+      "purpura fulminans",
+      "pyloric stenosis",
+      "pyrazinamide",
+      "pyridoxine",
+      "pyrimethamine",
+      "pyruvate dehydrogenase deficiency",
+      "pyruvate kinase deficiency",
+      "quadruple screen",
+      "quantitative ultrasound",
+      "quetiapine",
+      "quinidine",
+      "radial artery catheterization",
+      "radial club hand",
+      "radial nerve palsy",
+      "radiography",
+      "radioallergosorbent test",
+      "radioimmunoassay",
+      "radionuclide scanning",
+      "ranitidine",
+      "ranula",
+      "rapid plasma reagin",
+      "rapid sequence intubation",
+      "rashes",
+      "reactive nonstress test",
+      "recombinant factor VIIa",
+      "recombinant human erythropoietin",
+      "recombinant tissue plasminogen activator",
+      "Recommended Uniform Screening Panel",
+      "rectal biopsy",
+      "rectal bleeding",
+      "rectosigmoid ratio",
+      "rectovaginal tear",
+      "recurrent laryngeal nerve",
+      "red blood cell",
+      "red blood cell indices",
+      "red reflex",
+      "reentry supraventricular tachycardia",
+      "reflexology",
+      "Refsum disease",
+      "reiki",
+      "remifentanil",
+      "renal agenesis",
+      "renal artery stenosis",
+      "renal artery thrombosis",
+      "renal cortical necrosis",
+      "renal failure",
+      "renal insufficiency",
+      "renal masses",
+      "renal replacement therapy",
+      "renal tubular acidosis",
+      "renal vein thrombosis",
+      "renin",
+      "renovascular hypertension",
+      "resistance index",
+      "respiratory acidosis",
+      "respiratory alkalosis",
+      "respiratory chain defects",
+      "respiratory distress",
+      "respiratory distress syndrome",
+      "respiratory failure",
+      "respiratory function monitor",
+      "respiratory infections",
+      "respiratory management",
+      "respiratory severity score",
+      "respiratory syncytial virus",
+      "resuscitation",
+      "reticulocyte count",
+      "retinal hemorrhage",
+      "retinal reattachment surgery",
+      "retinoblastoma",
+      "retinopathy of prematurity",
+      "retractions",
+      "retrognathia",
+      "retrolental fibroplasia",
+      "retroperitoneal tumors",
+      "reverse differential cyanosis",
+      "reverse transcriptase-polymerase chain reaction",
+      "rhabdomyolysis",
+      "Rh incompatibility",
+      "RhoGAM",
+      "Rh typing",
+      "ribavirin",
+      "rib fractures",
+      "riboflavin",
+      "Rieger syndrome",
+      "rifampin",
+      "right atrial thrombosis",
+      "right-to-left shunt",
+      "risperidone",
+      "ritonavir",
+      "Ritter disease",
+      "rocker bottom feet",
+      "rocuronium",
+      "rooting reflex",
+      "Rotor syndrome",
+      "rubella",
+      "sacral dimples",
+      "sacral skin tags",
+      "saddle bag sign",
+      "salmon patch",
+      "Sandifer syndrome",
+      "sapropterin dihydrochloride",
+      "saquinavir",
+      "satyr ear",
+      "scabies",
+      "scaphocephaly",
+      "scaphoid abdomen",
+      "scalp",
+      "scalp electrode injury",
+      "scalp stimulation",
+      "scleral hemorrhage",
+      "scoliosis",
+      "scopolamine",
+      "scrotal hematoma",
+      "scrotal masses",
+      "scrotal rupture",
+      "sebaceous gland hyperplasia",
+      "sebaceous nevus",
+      "seborrheic dermatitis",
+      "secobarbital",
+      "second-trimester screening",
+      "sedation",
+      "sedatives",
+      "seizures",
+      "selective neuronal necrosis",
+      "selective serotonin reuptake inhibitors",
+      "selenium",
+      "senna",
+      "sensorineural hearing loss",
+      "sensorial stimulation",
+      "sepsis",
+      "sepsis workup",
+      "sequences",
+      "sequential screening",
+      "serologic tests",
+      "sertraline",
+      "serum amyloid A",
+      "serum glutamic oxaloacetic transaminase",
+      "serum glutamic pyruvic transaminase",
+      "setting-sun sign",
+      "sexual development disorders",
+      "shock",
+      "short bowel syndrome",
+      "shortness of breath",
+      "shoulder dystocia",
+      "sickle cell disease",
+      "sildenafil",
+      "silver nitrate",
+      "simian crease",
+      "Simpson-Golabi-Behmel syndrome",
+      "simvastatin",
+      "single bubble sign",
+      "single nucleotide polymorphism",
+      "single ventricle",
+      "sinus bradycardia",
+      "sinus tachycardia",
+      "situs inversus",
+      "skin",
+      "skin biopsy",
+      "skin breakdown",
+      "skin lesions",
+      "skull fractures",
+      "slit lamp examination",
+      "small bowel atresia",
+      "small bowel obstruction",
+      "small for gestational age",
+      "small left colon syndrome",
+      "smallpox vaccine",
+      "Smith-Lemli-Opitz syndrome",
+      "smoking",
+      "sneezing",
+      "sniffling",
+      "sodium",
+      "sodium acetate",
+      "sodium bicarbonate",
+      "sodium chloride",
+      "sodium nitroprusside",
+      "sodium polystyrene sulfonate",
+      "sofosbuvir",
+      "soft tissue infections",
+      "somatosensory evoked potentials",
+      "sotalol",
+      "Sotos syndrome",
+      "soy formulas",
+      "spectinomycin",
+      "spherocytosis",
+      "spina bifida",
+      "spinal anesthesia",
+      "spinal cord",
+      "spinal cord injury",
+      "spinal dysraphism",
+      "spinal muscular atrophy",
+      "spinal problems",
+      "spine",
+      "spiramycin",
+      "spironolactone",
+      "splenic injury",
+      "splinting",
+      "St. John's wort",
+      "standard precautions",
+      "stannsoporfin",
+      "staphylococcal infections",
+      "staphylococcal scalded skin syndrome",
+      "Staphylococcus aureus",
+      "startle reflex",
+      "status epilepticus",
+      "stavudine",
+      "stepping reflex",
+      "sterile barrier precautions",
+      "sternocleidomastoid muscle",
+      "steroids",
+      "Stickler syndrome",
+      "stiff-person syndrome",
+      "stillbirth",
+      "stomal retraction",
+      "stomal stenosis",
+      "stool",
+      "stork bites",
+      "strawberry hemangioma",
+      "streptococcal infections",
+      "streptokinase",
+      "stress ulcer",
+      "stridor",
+      "stroke",
+      "Sturge-Weber syndrome",
+      "subarachnoid hemorrhage",
+      "subconjunctival hemorrhage",
+      "subcutaneous fat necrosis",
+      "subdural hematoma",
+      "subdural hemorrhage",
+      "subgaleal hematoma",
+      "subgaleal hemorrhage",
+      "subglottic stenosis",
+      "subglottic web",
+      "substance use disorders",
+      "succinylcholine",
+      "succus entericus",
+      "sucking blisters",
+      "sucking reflex",
+      "sucralfate",
+      "sucrose",
+      "sudden infant death syndrome",
+      "sufentanil",
+      "sulbactam",
+      "sulfacetamide",
+      "sulfadiazine",
+      "sulfamethoxazole",
+      "sulfasalazine",
+      "sulfhemoglobinemia",
+      "sulfonylureas",
+      "sulindac",
+      "sumatriptan",
+      "superior vena cava thrombosis",
+      "supernumerary nipples",
+      "supernumerary teeth",
+      "suprapubic aspiration",
+      "supraventricular tachycardia",
+      "surfactant",
+      "surgical diseases",
+      "swaddling",
+      "sweat chloride test",
+      "swimming reflex",
+      "symphysis-fundal height",
+      "syndactyly",
+      "syndrome of apparent mineralocorticoid excess",
+      "syndrome of inappropriate antidiuretic hormone secretion",
+      "syphilis",
+      "tachyarrhythmia",
+      "tachycardia",
+      "tachypnea",
+      "tactile stimulation",
+      "talipes equinovarus",
+      "tandem mass spectrometry",
+      "targeted deletion/duplication analysis",
+      "targeted/directed mutation analysis",
+      "targeted Doppler echocardiography",
+      "teeth",
+      "telavancin",
+      "telmisartan",
+      "temazepam",
+      "temperature regulation",
+      "temporal artery puncture",
+      "tenofovir",
+      "tension pneumothorax",
+      "teratogens",
+      "teratoma",
+      "terbutaline",
+      "testes",
+      "testicular differentiation",
+      "testicular feminization",
+      "testicular masses",
+      "testicular torsion",
+      "testicular tumors",
+      "testosterone",
+      "tetanus",
+      "tethered cord",
+      "tetracaine",
+      "tetracycline",
+      "tetralogy of Fallot",
+      "thalidomide",
+      "theophylline",
+      "therapeutic hypothermia",
+      "therapeutic touch",
+      "thermistor pneumocardiography",
+      "thiamine",
+      "thiopental",
+      "thoracentesis",
+      "thoracostomy",
+      "thrombasthenia",
+      "thrombectomy",
+      "thrombocytopenia",
+      "thromboembolism",
+      "thrombolytic therapy",
+      "thrombophilia",
+      "thrombopoietin",
+      "thrombosis",
+      "thrush",
+      "thumb aplasia",
+      "thyroglossal duct cysts",
+      "thyroid disorders",
+      "thyroidectomy",
+      "thyroid hormone",
+      "thyroid-stimulating hormone",
+      "thyrotoxicosis",
+      "thyroxine",
+      "tibial hemimelia",
+      "tibial torsion",
+      "tidal volume",
+      "time out",
+      "Timothy syndrome",
+      "tin mesoporphyrin",
+      "tissue plasminogen activator",
+      "tobramycin",
+      "toe hypoplasia",
+      "tolvaptan",
+      "tongue fasciculations",
+      "tongue tie",
+      "topiramate",
+      "TORCH infections",
+      "torticollis",
+      "total anomalous pulmonary venous connection",
+      "total body water",
+      "total parenteral nutrition",
+      "total serum bilirubin",
+      "toxic shock syndrome",
+      "toxoplasmosis",
+      "trace elements",
+      "tracheal aspirates",
+      "tracheal perforation",
+      "tracheoesophageal fistula",
+      "tracheostomy",
+      "tramadol",
+      "tranquilizers",
+      "transcutaneous bilirubinometry",
+      "transcutaneous carbon dioxide monitoring",
+      "transcutaneous oxygen monitoring",
+      "transfusion reactions",
+      "transient familial neonatal hyperbilirubinemia",
+      "transient hyperammonemia of the neonate",
+      "transient hypothyroxinemia of prematurity",
+      "transient neonatal jitteriness",
+      "transient neonatal pustular melanosis",
+      "transient tachypnea of the newborn",
+      "transillumination",
+      "transitional formulas",
+      "transposition of the great arteries",
+      "transpyloric feeding",
+      "transpyloric tube",
+      "trauma",
+      "traumatic cyanosis",
+      "traumatic delivery",
+      "trazodone",
+      "Treacher Collins syndrome",
+      "tremors",
+      "tretinoin",
+      "triad syndrome",
+      "tricuspid atresia",
+      "trifluridine",
+      "triglycerides",
+      "trimethoprim-sulfamethoxazole",
+      "triple bubble sign",
+      "triploidy",
+      "trisomy",
+      "tromethamine",
+      "tropicamide",
+      "truncus arteriosus",
+      "tuberculin skin testing",
+      "tuberculosis",
+      "tuberous sclerosis",
+      "tumor necrosis factor",
+      "tumors",
+      "Turner syndrome",
+      "twin-twin transfusion",
+      "twin-twin transfusion syndrome",
+      "tyrosinemia",
+      "ulnar artery puncture",
+      "ultrasonography",
+      "umbilical artery",
+      "umbilical artery catheterization",
+      "umbilical cord",
+      "umbilical cord milking",
+      "umbilical hemangiomas",
+      "umbilical hernias",
+      "umbilical vein catheterization",
+      "umbilical vein thrombosis",
+      "umbilicus",
+      "undescended testicles",
+      "unfractionated heparin",
+      "uniparental disomy",
+      "upper airway obstruction",
+      "upper gastrointestinal bleeding",
+      "urea cycle defects",
+      "Ureaplasma infection",
+      "ureterocele",
+      "ureteropelvic junction obstruction",
+      "urethral stricture",
+      "urinalysis",
+      "urinary retention",
+      "urinary tract dilation",
+      "urinary tract infection",
+      "urine",
+      "urine cultures",
+      "urine dipstick",
+      "urine drug screening",
+      "urine organic acid analysis",
+      "urine protein electrophoresis",
+      "urine toxicology screen",
+      "urokinase",
+      "urolithiasis",
+      "urostomy",
+      "ursodeoxycholic acid",
+      "Usher syndrome",
+      "uteroplacental insufficiency",
+      "uvula",
+      "VACTERL association",
+      "vaginal discharge",
+      "vaginal masses",
+      "vaginal tag",
+      "vagolytic agents",
+      "valacyclovir",
+      "valganciclovir",
+      "valproic acid",
+      "valsartan",
+      "valvular pulmonic stenosis",
+      "vancomycin",
+      "vancomycin-intermediate Staphylococcus aureus",
+      "vancomycin-resistant Enterococcus",
+      "vancomycin-resistant Staphylococcus aureus",
+      "vanillylmandelic acid",
+      "varicella",
+      "varicella-zoster immune globulin",
+      "varicella-zoster virus",
+      "vascular endothelial growth factor",
+      "vascular ring",
+      "vasodilators",
+      "vasopressin",
+      "vasospasm",
+      "VATER association",
+      "vecuronium",
+      "velocardiofacial syndrome",
+      "venipuncture",
+      "venlafaxine",
+      "venous access",
+      "venous blood gases",
+      "venous sinus thrombosis",
+      "venous thrombosis",
+      "ventilation-perfusion scan",
+      "ventricular drainage",
+      "ventricular fibrillation",
+      "ventricular preexcitation",
+      "ventricular septal defect",
+      "ventricular tachycardia",
+      "ventriculomegaly",
+      "ventriculoperitoneal shunt",
+      "ventriculostomy",
+      "verapamil",
+      "vernix caseosa",
+      "vertical talus",
+      "vesicant fluid",
+      "vesicostomy",
+      "vessel perforation",
+      "vidarabine",
+      "video laryngoscopy",
+      "vigabatrin",
+      "viral cultures",
+      "viral infections",
+      "vision assessment",
+      "visual evoked potentials",
+      "vital signs",
+      "vitamin A",
+      "vitamin B12",
+      "vitamin B6",
+      "vitamin C",
+      "vitamin D",
+      "vitamin E",
+      "vitamin K",
+      "vitamin K deficiency bleeding",
+      "vitreous hemorrhage",
+      "vocal cord injuries",
+      "vocal cord paralysis",
+      "voiding cystourethrography",
+      "volume expanders",
+      "volume-targeted ventilation",
+      "volvulus",
+      "vomiting",
+      "von Gierke disease",
+      "von Willebrand disease",
+      "voriconazole",
+      "warfarin",
+      "warm shock",
+      "weaning",
+      "webbed penis",
+      "weight",
+      "Western immunoblot",
+      "Wharton jelly cysts",
+      "white blood cell count",
+      "whole-exome sequencing",
+      "whole-genome sequencing",
+      "Williams syndrome",
+      "Wilms tumor",
+      "witch's milk",
+      "withdrawing care",
+      "withholding care",
+      "Wolff-Parkinson-White pattern",
+      "Wright stain",
+      "wry neck",
+      "xanthine derivatives",
+      "xiphoid process",
+      "yellow sclera",
+      "zanamivir",
+      "Zellweger syndrome",
+      "zidovudine",
+      "Zika virus",
+      "zinc",
+      "zinc deficiency",
+      "zolmitriptan",
+      "zolpidem"
+    ];
+
+    // ─── From neofax drug list ───
+    const drugTerms = [
+      "Abacavir", "Acetaminophen", "Acetazolamide", "Acetylcysteine",
+      "Acyclovir", "Adenosine", "Aflibercept", "Albumin Human",
+      "Albuterol", "Algucosidase Alfa", "Alprostadil", "Alteplase",
+      "Amikacin", "Aminocaproic Acid", "Aminophylline", "Amiodarone",
+      "Amlodipine", "Amoxicillin", "Amoxicillin Clavulanate",
+      "Amphotericin B", "Amphotericin B Lipid Complex", "Amphotericin B Liposome",
+      "Ampicillin", "Ampicillin Sulbactam", "Anakinra", "Anidulafungin",
+      "Ansuvimab-zykl", "Anthrax Immune Globulin",
+      "Antihemophilic Factor Recombinant", "Apixaban", "AquADEKs",
+      "Arginine", "Artesunate", "Articaine", "Ascorbic Acid",
+      "Asfotase Alfa", "Aspirin", "Atoltivimab Maftivimab Odeseivimab-ebgn",
+      "Atropine", "Azithromycin", "Aztreonam",
+      "Bamlanivimab", "Bedaquiline", "Beractant", "Beremagene Geperpavec-svdt",
+      "Bevacizumab", "Bosentan", "Brincidofovir", "Bumetanide",
+      "Bupivacaine", "Buprenorphine",
+      "Caffeine Citrate", "Calcitriol", "Calcium", "Calcium Chloride",
+      "Calcium Gluconate", "Calfactant", "Captopril", "Carglumic Acid",
+      "Casimersen", "Caspofungin", "Cefazolin", "Cefepime",
+      "Cefiderocol", "Cefotaxime", "Cefoxitin", "Ceftaroline Fosamil",
+      "Ceftazidime", "Ceftazidime Avibactam", "Ceftolozane Tazobactam",
+      "Ceftriaxone", "Cenegermin-bkbj", "Chloral hydrate",
+      "Chloramphenicol", "Chlorothiazide", "Cholic Acid",
+      "Cimetidine", "Ciprofloxacin", "Citric Acid", "Citrulline",
+      "Clesrovimab-cfor", "Clindamycin", "Clofazimine", "Clonidine",
+      "Clopidogrel", "Clotrimazole", "Colistin", "Cosyntropin",
+      "Cyclopentolate", "Cycloserine", "Cysteamine", "Cysteine Hydrochloride",
+      "Dalbavancin", "Dalteparin", "Dantrolene", "Darbepoetin Alfa",
+      "Delamanid", "Dexamethasone", "Dexmedetomidine", "Dextrose",
+      "Diazoxide", "Didanosine", "Digoxin", "Digoxin Immune Fab",
+      "Dobutamine", "Dopamine", "Dornase alfa", "Doxycycline",
+      "DT Td Vaccine", "DTaP Vaccine",
+      "Elapegadamase-Ivl", "Empalumab-Izsg", "Emicizumab-kxwh",
+      "Emtricitabine", "Enalapril maleate", "Enalaprilat",
+      "Enoxaparin", "Epinephrine", "Epoetin alfa",
+      "Erythromycin", "Esmolol", "Etesevimab", "Ethambutol",
+      "Ethionamide",
+      "Factor IX Recombinant", "Factor VIIa recombinant",
+      "Factor X Human", "Factor XIII Concentrate", "Famotidine",
+      "Fat Emulsion", "Fenoldopam", "Fentanyl", "Fibrinogen",
+      "Filgrastim", "Flecainide", "Fluconazole", "Flucytosine",
+      "Fludrocortisone", "Flumazenil", "Folic Acid", "Fosdenopertin",
+      "Fosphenytoin", "Furosemide",
+      "Gabapentin", "Ganciclovir", "Gatifloxacin", "Gentamicin",
+      "Gentian Violet", "Glucagon", "Glycerol Phenylbutyrate",
+      "Glycopyrrolate", "Goldirsen",
+      "Haemophilus b Conjugate Vaccine", "Heparin",
+      "Hepatitis B Immune Globulin", "Hepatitis B Vaccine",
+      "Hib Conjugate Hepatitis B Combination Vaccine",
+      "Hyaluronidase", "Hydralazine", "Hydrochlorothiazide",
+      "Hydrocortisone", "Hydromorphone", "Hyoscyamine", "Hypromellose",
+      "Ibuprofen", "Ibuprofen Lysine", "Imipenem Cilastatin",
+      "Imipenem Cilastatin Relebactam", "Immune Globulin Human",
+      "Indomethacin", "INFUVITE Pediatric",
+      "Insulin Aspart Recombinant", "Insulin Detemir",
+      "Insulin Human Regular", "Ipratropium", "Iron Dextran",
+      "Isoniazid", "Isoproterenol",
+      "Ketamine", "Ketorolac", "Ketorolac Phenylephrine",
+      "Lamivudine", "Lansoprazole", "Leucovorin", "Levalbuterol",
+      "Levetiracetam", "Levofloxacin", "Levothyroxine",
+      "Lidocaine", "Linezolid", "Liothyronine",
+      "Lopinavir Ritonavir", "Lorazepam", "Loprenolol Etabonate",
+      "Lucinactant", "Lumasiran",
+      "Magnesium sulfate", "Mannitol", "Maraviroc", "MCT Oil",
+      "Meropenem", "Methadone", "Methimazole", "Methylene Blue",
+      "Metoclopramide", "Metronidazole", "Micafungin", "Microlipid",
+      "Midazolam", "Milrinone", "Mineral Oil White Petrolatum",
+      "Morphine", "Moxifloxacin", "Multivitamin Drops", "Mupirocin",
+      "Nadolol", "Nafcillin", "Naloxone", "Neostigmine",
+      "Netilmicin", "Nevirapine", "Nicardipine", "Nifurtimox",
+      "Nirsevimab-alip", "Nitisinone", "Nitric Oxide", "Nizatidine",
+      "Norepinephrine", "Nusinersen", "Nystatin",
+      "Obiltoxaximab", "Octreotide", "Ofloxacin",
+      "Olipudase alfa-rpcp", "Omadacycline", "Omeprazole",
+      "Onasemnogene Abeparvovec-xioi", "Oseltamivir", "Oxacillin",
+      "Palivizumab", "Pancuronium", "Pantoprazole", "Papaverine",
+      "Pegademase Bovine", "Pegfilgrastim",
+      "Penicillin G", "Penicillin G benzathine", "Penicillin G procaine",
+      "Penicillin V Potassium", "Pentobarbital", "Phenobarbital",
+      "Phentolamine", "Phenylephrine", "Phenytoin", "Piperacillin",
+      "Piperacillin Tazobactam", "Plasminogen Human-tvmh",
+      "Pneumococcal 13-Valent Conjugate Vaccine",
+      "Pneumococcal 15-Valent Vaccine",
+      "Pneumococcal conjugate 20-valent vaccine",
+      "Poliovirus Vaccine Enhanced-Inactivated",
+      "Poractant alfa", "Potassium chloride", "Potassium iodide",
+      "Potassium Phosphate", "Pralidoxime", "Prednisolone",
+      "Prednisone", "Procainamide", "Proparacaine", "Propranolol",
+      "Protamine", "Protein C Concentrate Human",
+      "Pyrazinamide", "Pyridostigmine", "Pyridoxine", "Pyrimethamine",
+      "Quinupristin Dalfopristin",
+      "Rabies Immune Globulin", "Rabies Vaccine", "Raltegravir",
+      "Ranibizumab", "Ranitidine", "Rasburicase", "Raxibacumab",
+      "Remdesivir", "Remifentanil", "Rifampin", "Risdiplam",
+      "Rivaroxaban", "Rocuronium", "Romiplostim",
+      "Rotavirus Vaccine", "Sargamostim", "Sebelipase Alfa",
+      "Sildenafil", "Simethicone",
+      "Smallpox Monkeypox Vaccine Live Non-Replicating",
+      "Sodium Bicarbonate", "Sodium Chloride",
+      "Sodium Glycerophosphate", "Sodium Nitrite and Sodium Thiosulfate",
+      "Sodium Nitroprusside", "Sodium Polystyrene Sulfonate",
+      "Sotalol", "Spironolactone", "Spironolactone Hydrochlorothiazide",
+      "Streptomycin", "Succinylcholine", "Sucrose", "Sulfadiazine",
+      "Tecovirimat", "Tedizolid Phosphate", "THAM acetate",
+      "Thiamine", "Ticarcillin Clavulanate", "Tirofiban",
+      "Tobramycin", "Topiramate", "Trace Elements",
+      "Tranexamic Acid", "Treprostinil", "Triheptanoin",
+      "Tri-Vi-Sol MVI Drops", "Tropicamide",
+      "Uridine Triacetate", "Ursodiol",
+      "Valganciclovir", "Vancomycin", "Varicella-zoster Immune Globulin",
+      "Vasopressin", "Vecuronium", "Vestronidase Alfa-vjbk",
+      "Viltolarsen", "Vitamin A", "Vitamin D", "Vitamin E", "Vitamin K1",
+      "White Petrolatum",
+      "Zidovudine", "Zinc Oxide"
+    ];
+
+    // Combine both arrays
+    const combined = [...abbrTerms, ...drugTerms];
+    
+    // Remove duplicates (case-insensitive)
+    const seen = new Set();
+    const unique = [];
+    for (let term of combined) {
+      const lower = term.toLowerCase();
+      if (!seen.has(lower)) {
+        seen.add(lower);
+        unique.push(term);
+      }
+    }
+    
+    return unique;
+  }
+
+  // ──────────────────────────────────────────────────────────────
+  // 2. STATE
+  // ──────────────────────────────────────────────────────────────
+  let currentMrn = null;
+  let currentEndorsementId = null;
+  let currentTab = 'history';
+  let currentEndorsement = null; // reference
+  let searchResults = [];
+
+  // ──────────────────────────────────────────────────────────────
+  // 3. RENDER
+  // ──────────────────────────────────────────────────────────────
+  function renderResultPanel(list) {
+    const panel = document.getElementById('resultPanel');
+    if (!list || list.length === 0) {
+      panel.innerHTML = `<div class="empty-state">No patients found</div>`;
+      return;
+    }
+    let html = '';
+    list.forEach(p => {
+      const count = (p.endorsements || []).length;
+      html += `<div class="result-item" data-mrn="${p.mrn}">
+        <span><strong>${p.name}</strong> (${p.mrn}) · ${count} entries</span>
+        <span class="badge">${p.dob || ''}</span>
+      </div>`;
+    });
+    panel.innerHTML = html;
+    // click to load
+    panel.querySelectorAll('.result-item').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const mrn = el.dataset.mrn;
+        if (mrn) loadPatient(mrn);
+      });
+    });
+  }
+
+  function loadPatient(mrn) {
+    const p = patients[mrn];
+    if (!p) { toast('Patient not found'); return; }
+    currentMrn = mrn;
+    document.getElementById('patientName').textContent = p.name;
+    document.getElementById('patientMrn').textContent = 'MRN: ' + p.mrn;
+    // load latest endorsement
+    const endorsements = p.endorsements || [];
+    document.getElementById('endorsementCount').textContent = endorsements.length + ' entries';
+    if (endorsements.length > 0) {
+      const latest = endorsements[endorsements.length - 1];
+      currentEndorsementId = latest.id;
+      currentEndorsement = latest;
+      loadEndorsementIntoUI(latest);
+    } else {
+      createNewEndorsement(p);
+    }
+    // update result highlight
+    renderResultPanel(searchResults.length ? searchResults : Object.values(patients));
+  }
+
+  function loadEndorsementIntoUI(e) {
+    if (!e) return;
+    currentEndorsement = e;
+    document.getElementById('tabTextarea').value = e[currentTab] || '';
+    // update header
+    const p = patients[currentMrn];
+    if (p) document.getElementById('endorsementCount').textContent = (p.endorsements || []).length + ' entries';
+  }
+
+  function createNewEndorsement(patient) {
+    const now = new Date();
+    const date = now.toISOString().slice(0,10);
+    const time = now.toTimeString().slice(0,5);
+    const id = now.toISOString();
+    const newE = {
+      id, date, time,
+      history: '', clinical: '', investigations: '', plans: ''
+    };
+    if (!patient.endorsements) patient.endorsements = [];
+    patient.endorsements.push(newE);
+    savePatients();
+    currentEndorsementId = id;
+    currentEndorsement = newE;
+    loadEndorsementIntoUI(newE);
+    toast('New endorsement created ' + date + ' ' + time);
+  }
+
+  // ──────────────────────────────────────────────────────────────
+  // 4. SAVE / COPY / NEW
+  // ──────────────────────────────────────────────────────────────
+  function saveCurrentEndorsement() {
+    if (!currentMrn || !currentEndorsement) { toast('No active endorsement'); return; }
+    const text = document.getElementById('tabTextarea').value;
+    currentEndorsement[currentTab] = text;
+    // update searchText
+    const p = patients[currentMrn];
+    if (p) {
+      const idx = p.endorsements.findIndex(e => e.id === currentEndorsementId);
+      if (idx !== -1) p.endorsements[idx] = currentEndorsement;
+      savePatients();
+      toast('Saved ' + currentTab + ' for ' + p.name);
+    }
+  }
+
+  function copyAll() {
+    if (!currentMrn || !currentEndorsement) { toast('No endorsement selected'); return; }
+    const p = patients[currentMrn];
+    if (!p) return;
+    const e = currentEndorsement;
+    let lines = [];
+    lines.push(`PATIENT: ${p.name} (MRN: ${p.mrn})`);
+    lines.push(`DATE: ${e.date} ${e.time}`);
+    lines.push('---');
+    lines.push(`HISTORY: ${e.history || ''}`);
+    lines.push(`CLINICAL: ${e.clinical || ''}`);
+    lines.push(`INVESTIGATIONS: ${e.investigations || ''}`);
+    lines.push(`PLANS: ${e.plans || ''}`);
+    const text = lines.join('\n');
+    navigator.clipboard.writeText(text).then(() => {
+      toast('Copied to clipboard!');
+    }).catch(() => {
+      // fallback
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      toast('Copied!');
+    });
+  }
+
+  // ──────────────────────────────────────────────────────────────
+  // 5. SEARCH
+  // ──────────────────────────────────────────────────────────────
+  function searchPatients(query) {
+    query = query.trim().toLowerCase();
+    if (!query) {
+      searchResults = Object.values(patients);
+      renderResultPanel(searchResults);
+      return;
+    }
+    const results = [];
+    Object.values(patients).forEach(p => {
+      if (p.name.toLowerCase().includes(query) || p.mrn.toLowerCase().includes(query)) {
+        results.push(p);
+      }
+    });
+    searchResults = results;
+    renderResultPanel(results);
+    if (results.length === 0) toast('No patient found');
+  }
+
+  function keywordSearch(query) {
+    query = query.trim().toLowerCase();
+    if (!query) { toast('Enter keyword'); return; }
+    const results = [];
+    Object.values(patients).forEach(p => {
+      const endorsements = p.endorsements || [];
+      endorsements.forEach(e => {
+        const full = `${e.history||''} ${e.clinical||''} ${e.investigations||''} ${e.plans||''}`.toLowerCase();
+        if (full.includes(query)) {
+          results.push({ patient: p, endorsement: e });
+        }
+      });
+    });
+    if (results.length === 0) { toast('No matches found'); return; }
+    // show in result panel
+    let html = `<div style="padding:4px 0; color:#a2cfcf;">🔍 Found ${results.length} matches</div>`;
+    results.forEach(r => {
+      const preview = (r.endorsement.history || '').slice(0, 40) + '…';
+      html += `<div class="result-item" style="cursor:default; border-bottom:1px solid #1f3d3d;">
+        <span><strong>${r.patient.name}</strong> (${r.patient.mrn}) · ${r.endorsement.date} ${r.endorsement.time}</span>
+        <span class="badge">${preview}</span>
+      </div>`;
+    });
+    document.getElementById('resultPanel').innerHTML = html;
+    // click to load
+    document.querySelectorAll('#resultPanel .result-item').forEach(el => {
+      el.addEventListener('click', () => {
+        // find first match
+        const first = results[0];
+        if (first) loadPatient(first.patient.mrn);
+      });
+    });
+  }
+
+  // ──────────────────────────────────────────────────────────────
+  // 6. VOICE ENGINE (reused & extended)
+  // ──────────────────────────────────────────────────────────────
+
+
+
+
+
+  function toggleVoice() {
+    if (!recognition) { toast('Voice not supported'); return; }
+    if (isListening) {
+      stopListening();
+      return;
+    }
+    try {
+      recognition.start();
+    } catch(e) {
+      toast('Voice error: ' + e.message);
+    }
+  }
+
+  // ─── FUZZY MATCH (Levenshtein) ───
+  function levenshteinDistance(a, b) {
+    if (a.length === 0) return b.length;
+    if (b.length === 0) return a.length;
+    const matrix = [];
+    for (let i = 0; i <= b.length; i++) matrix[i] = [i];
+    for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+    for (let i = 1; i <= b.length; i++) {
+      for (let j = 1; j <= a.length; j++) {
+        const cost = a[j-1] === b[i-1] ? 0 : 1;
+        matrix[i][j] = Math.min(
+          matrix[i-1][j] + 1,
+          matrix[i][j-1] + 1,
+          matrix[i-1][j-1] + cost
+        );
+      }
+    }
+    return matrix[b.length][a.length];
+  }
+
+  function findClosestMatch(spoken, library) {
+    if (!spoken || spoken.length < 2) return null;
+    const lower = spoken.toLowerCase().trim();
+    
+    // 1. EXACT match (case insensitive)
+    for (let term of library) {
+        if (term.toLowerCase() === lower) return term;
+    }
+    
+    // 2. CONTAINS match - library term contains spoken word
+    for (let term of library) {
+        const tLower = term.toLowerCase();
+        if (tLower.includes(lower) || lower.includes(tLower)) {
+            return term;
+        }
+    }
+    
+    // 3. FUZZY match (Levenshtein distance) - MORE AGGRESSIVE
+    let best = null;
+    let bestScore = Infinity;
+    
+    for (let term of library) {
+        const tLower = term.toLowerCase();
+        const dist = levenshteinDistance(lower, tLower);
+        
+        // Length penalty: prefer similar length
+        const lengthPenalty = Math.abs(lower.length - tLower.length) * 0.2;
+        // Word count bonus: if same number of words, boost score
+        const wordCount = Math.abs(lower.split(' ').length - tLower.split(' ').length) * 0.5;
+        const score = dist + lengthPenalty + wordCount;
+        
+        // MUCH more aggressive: accept up to distance 5
+        if (score < bestScore && dist < 6) {
+            bestScore = score;
+            best = term;
+        }
+    }
+    
+    // 4. If best match is reasonable, return it
+    if (best && bestScore < 4) return best;
+    
+    // 5. SOUND-ALIKE fallback: check first few letters
+    for (let term of library) {
+        const tLower = term.toLowerCase();
+        // If first 3 letters match, it's probably the same word
+        if (lower.length >= 3 && tLower.length >= 3) {
+            if (lower.substring(0, 3) === tLower.substring(0, 3)) {
+                return term;
+            }
+        }
+        // If first word matches
+        const spokenFirst = lower.split(' ')[0];
+        const termFirst = tLower.split(' ')[0];
+        if (spokenFirst && termFirst && spokenFirst.length >= 3) {
+            if (spokenFirst === termFirst || levenshteinDistance(spokenFirst, termFirst) < 2) {
+                return term;
+            }
+        }
+    }
+    
+    return null;
+}
+
+  // ──────────────────────────────────────────────────────────────
+  // 6. VOICE ENGINE - MEDASR INTEGRATION
+  // ──────────────────────────────────────────────────────────────
+   // ──────────────────────────────────────────────────────────────
+  // 6. VOICE ENGINE - MEDASR INTEGRATION
+  // ──────────────────────────────────────────────────────────────
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let isRecording = false;
+
+  // ─── Start Recording with MedASR ───
+  async function startMedASRRecording() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorder = new MediaRecorder(stream);
+      audioChunks = [];
+
+      mediaRecorder.ondataavailable = function(event) {
+        if (event.data.size > 0) {
+          audioChunks.push(event.data);
+        }
+      };
+
+      mediaRecorder.onstop = async function() {
+        const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+        document.getElementById('interimText').textContent = '⏳ MedASR processing...';
+        document.getElementById('matchHint').textContent = '⏳ transcribing';
+        
+        const formData = new FormData();
+        formData.append('audio', audioBlob, 'recording.wav');
+
+        try {
+          const response = await fetch('https://medasr-api.drahmadkhalilpicunicu.workers.dev/transcribe', {
+  method: 'POST',
+  body: formData
+});
+          const data = await response.json();
+          
+          if (data.text) {
+            // Paste the transcription into the active tab
+            const textarea = document.getElementById('tabTextarea');
+            const currentText = textarea.value || '';
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const before = currentText.substring(0, start);
+            const after = currentText.substring(end);
+            const newText = before + data.text + ' ' + after;
+            textarea.value = newText;
+            const newPos = start + data.text.length + 1;
+            textarea.selectionStart = textarea.selectionEnd = newPos;
+            textarea.focus();
+            
+            document.getElementById('interimText').textContent = '✅ MedASR: ' + data.text.slice(0, 40) + '…';
+            document.getElementById('matchHint').textContent = '✅ MedASR';
+            toast('📝 ' + data.text.slice(0, 50) + (data.text.length > 50 ? '…' : ''));
+          } else {
+            document.getElementById('interimText').textContent = '❌ Error: ' + (data.error || 'Unknown');
+            document.getElementById('matchHint').textContent = '❌ error';
+          }
+        } catch(e) {
+          document.getElementById('interimText').textContent = '❌ Network error: ' + e.message;
+          document.getElementById('matchHint').textContent = '❌ network error';
+          toast('Network error: ' + e.message);
+          console.error('Fetch error:', e);
+        }
+        
+        stream.getTracks().forEach(function(track) { track.stop(); });
+        document.getElementById('voiceBtn').textContent = '🎤 Speak';
+        document.getElementById('voiceBtn').classList.remove('listening');
+        isRecording = false;
+        document.getElementById('interimText').textContent = 'press speak & talk';
+      };
+
+      mediaRecorder.start();
+      isRecording = true;
+      document.getElementById('voiceBtn').textContent = '⏹ Stop';
+      document.getElementById('voiceBtn').classList.add('listening');
+      document.getElementById('interimText').textContent = '🔴 Recording... Speak clearly!';
+      document.getElementById('matchHint').textContent = '🎤 recording';
+      
+    } catch(e) {
+      toast('Microphone error: ' + e.message);
+      document.getElementById('interimText').textContent = '❌ ' + e.message;
+      document.getElementById('matchHint').textContent = '❌ mic error';
+      console.error('Microphone error:', e);
+    }
+  }
+
+  // ─── Stop Recording ───
+  function stopMedASRRecording() {
+    if (mediaRecorder && isRecording) {
+      mediaRecorder.stop();
+      document.getElementById('interimText').textContent = '⏳ Processing...';
+      document.getElementById('matchHint').textContent = '⏳ processing';
+    }
+  }
+
+  // ─── Toggle Voice ───
+  function toggleVoice() {
+    if (!isRecording) {
+      startMedASRRecording();
+    } else {
+      stopMedASRRecording();
+    }
+  }
+
+  // ─── Remove the old processVoice function ───
+  // The old processVoice function is no longer needed
+  function processVoice(spoken) {
+    toast('🎤 Using MedASR - click Speak to record');
+  }
+
+  // ──────────────────────────────────────────────────────────────
+  // 7. LIBRARY MANAGEMENT
+  // ──────────────────────────────────────────────────────────────
+  function renderLibraryTags() {
+    const container = document.getElementById('libraryTags');
+    if (wordLibrary.length === 0) {
+      container.innerHTML = '<span style="color:#4f7d7d; font-size:0.8rem;">No terms yet</span>';
+      return;
+    }
+    let html = '';
+    wordLibrary.forEach(term => {
+      html += `<span class="tag">${term}</span>`;
+    });
+    container.innerHTML = html;
+    document.getElementById('libCount').textContent = wordLibrary.length + ' terms';
+  }
+
+  function addTermToLibrary(term) {
+    term = term.trim();
+    if (!term) return;
+    if (wordLibrary.includes(term)) { toast('Term already exists'); return; }
+    wordLibrary.push(term);
+    saveLibrary();
+    toast('Added: ' + term);
+  }
+
+  function removeTermFromLibrary(term) {
+    wordLibrary = wordLibrary.filter(t => t !== term);
+    saveLibrary();
+  }
+
+  // ─── PDF / Word parsing (simple text extraction) ───
+  function handleFileUpload(file, type) {
+    if (!file) return;
+    const reader = new FileReader();
+    if (type === 'pdf') {
+      // Use PDF.js if available, else fallback to plain text
+      if (typeof pdfjsLib !== 'undefined') {
+        const arrayReader = new FileReader();
+        arrayReader.onload = function(e) {
+          const data = new Uint8Array(e.target.result);
+          pdfjsLib.getDocument({ data }).promise.then(pdf => {
+            let allText = '';
+            const promises = [];
+            for (let i = 1; i <= pdf.numPages; i++) {
+              promises.push(pdf.getPage(i).then(page => 
+                page.getTextContent().then(content => 
+                  content.items.map(item => item.str).join(' ')
+                )
+              ));
+            }
+            Promise.all(promises).then(results => {
+              allText = results.join(' ');
+              extractTermsFromText(allText);
+            });
+          }).catch(() => {
+            // fallback: read as text
+            reader.readAsText(file);
+          });
+        };
+        arrayReader.readAsArrayBuffer(file);
+        return;
+      } else {
+        // fallback: plain text
+        reader.readAsText(file);
+      }
+    } else {
+      // docx: use mammoth if available, else fallback
+      if (typeof mammoth !== 'undefined') {
+        reader.onload = function(e) {
+          const arrayBuffer = e.target.result;
+          mammoth.extractRawText({ arrayBuffer }).then(result => {
+            extractTermsFromText(result.value);
+          }).catch(() => {
+            toast('Could not parse DOCX, try manual add');
+          });
+        };
+        reader.readAsArrayBuffer(file);
+        return;
+      } else {
+        reader.readAsText(file);
+      }
+    }
+    reader.onload = function(e) {
+      const text = e.target.result;
+      extractTermsFromText(text);
+    };
+    reader.onerror = () => toast('Error reading file');
+  }
+
+  function extractTermsFromText(text) {
+    // simple: split by common delimiters, filter
+    const raw = text.replace(/[.,\n\r\t;:]+/g, ' ').split(/\s+/);
+    const terms = raw.map(s => s.trim()).filter(s => s.length > 2 && !/^\d+$/.test(s));
+    let added = 0;
+    terms.forEach(t => {
+      const lower = t.toLowerCase();
+      if (!wordLibrary.some(w => w.toLowerCase() === lower) && lower.length > 2) {
+        wordLibrary.push(t);
+        added++;
+      }
+    });
+    if (added > 0) {
+      saveLibrary();
+      toast(`Added ${added} terms from file`);
+    } else {
+      toast('No new terms found');
+    }
+  }
+
+  // ──────────────────────────────────────────────────────────────
+  // 8. UI EVENTS
+  // ──────────────────────────────────────────────────────────────
+  function initUI() {
+    // tabs
+    document.querySelectorAll('#tabContainer button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('#tabContainer button').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentTab = this.dataset.tab;
+        if (currentEndorsement) {
+          document.getElementById('tabTextarea').value = currentEndorsement[currentTab] || '';
+        } else {
+          document.getElementById('tabTextarea').value = '';
+        }
+      });
+    });
+
+    // search
+    document.getElementById('searchBtn').addEventListener('click', function() {
+      const q = document.getElementById('searchInput').value.trim();
+      if (q) searchPatients(q);
+      else { searchResults = Object.values(patients); renderResultPanel(searchResults); }
+    });
+    document.getElementById('searchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('searchBtn').click();
+    });
+    document.getElementById('keywordSearch').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const q = document.getElementById('keywordSearch').value.trim();
+        if (q) keywordSearch(q);
+      }
+    });
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('keywordSearch').value = '';
+      searchResults = Object.values(patients);
+      renderResultPanel(searchResults);
+    });
+
+    // voice
+    document.getElementById('voiceBtn').addEventListener('click', toggleVoice);
+
+    // save
+    document.getElementById('saveBtn').addEventListener('click', saveCurrentEndorsement);
+
+    // copy all
+    document.getElementById('copyAllBtn').addEventListener('click', copyAll);
+
+    // new endorsement
+    document.getElementById('newEndorsementBtn').addEventListener('click', function() {
+      if (!currentMrn) { toast('Select a patient first'); return; }
+      const p = patients[currentMrn];
+      if (!p) return;
+      createNewEndorsement(p);
+    });
+
+    // library
+    document.getElementById('addTermBtn').addEventListener('click', function() {
+      const input = document.getElementById('newTermInput');
+      addTermToLibrary(input.value);
+      input.value = '';
+    });
+    document.getElementById('newTermInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('addTermBtn').click();
+    });
+
+    document.getElementById('uploadPdfBtn').addEventListener('click', function() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.pdf';
+      input.onchange = (e) => {
+        if (e.target.files[0]) handleFileUpload(e.target.files[0], 'pdf');
+      };
+      input.click();
+    });
+    document.getElementById('uploadDocxBtn').addEventListener('click', function() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.docx';
+      input.onchange = (e) => {
+        if (e.target.files[0]) handleFileUpload(e.target.files[0], 'docx');
+      };
+      input.click();
+    });
+    document.getElementById('clearLibraryBtn').addEventListener('click', function() {
+      if (confirm('Clear all library terms?')) {
+        wordLibrary = [];
+        saveLibrary();
+        toast('Library cleared');
+      }
+    });
+
+    // keyboard shortcut: Ctrl+Enter to save
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        saveCurrentEndorsement();
+      }
+    });
+  }
+
+  // ──────────────────────────────────────────────────────────────
+  // 9. TOAST
+  // ──────────────────────────────────────────────────────────────
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._timeout);
+    el._timeout = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  // ──────────────────────────────────────────────────────────────
+  // 10. INIT
+  // ──────────────────────────────────────────────────────────────
+  loadData();
+  initUI();
+
+  // show initial patients
+  searchResults = Object.values(patients);
+  renderResultPanel(searchResults);
+  // load first patient if exists
+  const keys = Object.keys(patients);
+  if (keys.length > 0) loadPatient(keys[0]);
+
+  // ─── load external libraries if needed ───
+  // PDF.js
+  if (!window.pdfjsLib) {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js';
+    script.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js'; };
+    document.head.appendChild(script);
+  }
+  // mammoth.js
+  if (!window.mammoth) {
+    const script2 = document.createElement('script');
+    script2.src = 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js';
+    document.head.appendChild(script2);
+  }
+
+  console.log('Neonatology Endorsement App loaded.');
+  console.log('Patients:', Object.keys(patients).length, ' Library:', wordLibrary.length);
+</script>
+</body>
+</html>
